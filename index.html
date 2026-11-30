@@ -55,37 +55,54 @@ body > .topline, body > header, body > footer{display:none!important}
 <div class="topline"><div class="wrap"><span>부산광역시 사하구 청년성장프로젝트</span><span><b>청년의 오늘과 내일을 연결합니다</b></span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home" onclick="showHome()"><span class="brandmark">🐆</span><span>SAHA YOUTH</span></a><nav class="navlinks" id="navlinks"><a href="#" onclick="showPage('aboutPage');return false">사업 소개</a><a href="#programs" onclick="showHome()">프로그램</a><a href="#schedule" onclick="showHome()">교육 일정</a><a href="#policy" onclick="showHome()">청년정보</a><a href="#cafe" onclick="showHome()">청년카페</a><a href="#notice" onclick="showHome()">공지사항</a></nav><a class="btn" href="#programs">프로그램 신청 ↗</a><button class="menu" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button></div></header>
 <main id="publicSite"><div id="programCards" hidden></div><ul id="noticeList" hidden></ul><div id="calendar" hidden></div><span id="monthLabel" hidden></span></main>
-<section class="admin" id="adminArea"><div class="wrap"><div class="sectionHead"><div><div class="kicker">ADMINISTRATOR</div><h2>운영 관리자</h2><p class="sub">프로그램과 신청 현황을 관리합니다. 이 시제품의 데이터는 현재 사용 중인 브라우저에 저장됩니다.</p></div><button class="btn light" onclick="exitAdmin()">사용자 화면으로</button></div><div class="adminGrid"><aside class="side"><button class="active" onclick="adminTab('overview',this)">대시보드</button><button onclick="adminTab('programs',this)">프로그램 관리</button><button onclick="adminTab('posters',this)">포스터 관리</button><button onclick="adminTab('apps',this)">신청자 관리</button><button onclick="adminTab('surveys',this)">수요조사 관리</button><button onclick="adminTab('notices',this)">공지사항 관리</button><button onclick="adminTab('gallery',this)">교육 사진 관리</button></aside><div class="adminMain" id="adminContent"></div></div></div></section>
+<section class="admin" id="adminArea"><div class="wrap"><div class="sectionHead"><div><div class="kicker">ADMINISTRATOR</div><h2>운영 관리자</h2><p class="sub">프로그램, 신청 링크, 공지사항, 성장 일기를 관리합니다.</p></div><button class="btn light" onclick="exitAdmin()">사용자 화면으로</button></div><div class="adminGrid"><aside class="side"><button class="active" onclick="adminTab('overview',this)">대시보드</button><button onclick="adminTab('link',this)">신청 링크 설정</button><button onclick="adminTab('programs',this)">프로그램 관리</button><button onclick="adminTab('posters',this)">포스터 관리</button><button onclick="adminTab('notices',this)">공지사항 관리</button><button onclick="adminTab('gallery',this)">성장 일기 관리</button></aside><div class="adminMain" id="adminContent"></div></div></div></section>
 <footer><div class="wrap foot"><div><b style="color:var(--navy);font-size:15px">사하여성인력개발센터</b><p>사하구 청년성장프로젝트 운영기관<br>문의 070-8858-5788</p></div><div>본 사이트는 1차 개발 시제품입니다.<br>실제 서비스 운영 전 서버·보안·개인정보 처리 체계 구축이 필요합니다.<br><button class="adminEntry" onclick="openAdmin()">관리자 페이지</button></div></div></footer>
 <div class="modal" id="modal"><div class="dialog"><div class="dialogHead"><h3 id="modalTitle">프로그램 신청</h3><button class="close" onclick="closeModal()">×</button></div><div id="modalBody"></div></div></div><div class="toast" id="toast"></div>
+<script src="site-data.js"></script>
 <script>
 const seedPrograms=[
-{id:1,title:'AI·디지털 실무 활용 교육',cat:'취업역량',date:'2026-12-08',end:'2026-12-11',time:'14:00~17:00',place:'사하여성인력개발센터',capacity:15,period:'2026-11-26 ~ 2026-12-05',status:'모집 중',desc:'생성형 AI와 디지털 도구를 활용해 업무 효율을 높이는 실무 중심 교육입니다.',icon:'💻',tone:'blue'},
-{id:2,title:'나의 진로와 강점 찾기',cat:'자기개발',date:'2026-12-15',end:'2026-12-16',time:'13:00~17:00',place:'사하청년공간 청신호',capacity:12,period:'2026-11-26 ~ 2026-12-12',status:'모집 중',desc:'자기이해와 진로 탐색을 통해 앞으로의 방향을 구체화하는 프로그램입니다.',icon:'🌱',tone:'mint'},
-{id:3,title:'마음 회복 원데이 클래스',cat:'심리·정서',date:'2026-12-20',end:'2026-12-20',time:'14:00~16:00',place:'사하여성인력개발센터',capacity:10,period:'2026-12-01 ~ 2026-12-17',status:'모집 예정',desc:'일상 속 스트레스를 돌아보고 정서적 환기를 경험하는 프로그램입니다.',icon:'🧘',tone:'orange'}
+{id:1,title:'AI·디지털 실무 활용 교육',cat:'Track① 취업 연계형 프로그램',date:'2026-12-08',end:'2026-12-11',time:'14:00~17:00',place:'사하여성인력개발센터',capacity:15,period:'2026-11-26 ~ 2026-12-05',status:'모집 중',desc:'생성형 AI와 디지털 도구를 활용해 업무 효율을 높이는 실무 중심 교육입니다.',icon:'💻',tone:'blue'},
+{id:2,title:'나의 진로와 강점 찾기',cat:'Track② 자기개발 프로그램',date:'2026-12-15',end:'2026-12-16',time:'13:00~17:00',place:'사하청년공간 청신호',capacity:12,period:'2026-11-26 ~ 2026-12-12',status:'모집 중',desc:'자기이해와 진로 탐색을 통해 앞으로의 방향을 구체화하는 프로그램입니다.',icon:'🌱',tone:'mint'},
+{id:3,title:'마음 회복 원데이 클래스',cat:'Track③ 자존감 회복 프로그램',date:'2026-12-20',end:'2026-12-20',time:'14:00~16:00',place:'사하여성인력개발센터',capacity:10,period:'2026-12-01 ~ 2026-12-17',status:'모집 예정',desc:'일상 속 스트레스를 돌아보고 정서적 환기를 경험하는 프로그램입니다.',icon:'🧘',tone:'orange'}
 ];
 let programs=load('saha_programs',seedPrograms), apps=load('saha_apps',[]), notices=load('saha_notices',[{title:'사하구 청년성장프로젝트 플랫폼 시범 운영 안내',date:'2026-11-26'}]), surveyResponses=load('saha_survey_responses',[]);let filter='전체';
-function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}function save(){localStorage.setItem('saha_programs',JSON.stringify(programs));localStorage.setItem('saha_apps',JSON.stringify(apps));localStorage.setItem('saha_notices',JSON.stringify(notices));localStorage.setItem('saha_survey_responses',JSON.stringify(surveyResponses))}
+const GROUPS=['모집 중','모집 마감','교육 마감','모집 예정'];
+const today=()=>new Date().toLocaleDateString('sv-SE');
+function recruitDates(p){const d=String(p.period||'').match(/\d{4}-\d{2}-\d{2}/g)||[];return [p.recruitStart||d[0]||'',p.recruitEnd||d[1]||'']}
+function stateOf(p){const now=today(),[s,e]=recruitDates(p);
+ if(p.status==='교육 마감'||p.status==='교육 종료'||(p.end&&p.end<now))return '교육 마감';
+ if(p.status==='모집 마감'||(e&&e<now))return '모집 마감';
+ if(s&&s>now)return '모집 예정';
+ if(s&&e)return '모집 중';
+ return p.status}
+(()=>{const d=window.SAHA_SITE,edited=Number(localStorage.getItem('saha_edit_time')||0),fresh=d&&d.updated>edited;
+if(fresh){programs=d.programs;notices=d.notices}
+window.sahaApplyUrl=()=>{const mine=localStorage.getItem('saha_apply_url'),theirs=d&&d.applyUrl;const useFile=d&&d.updated>Number(localStorage.getItem('saha_edit_time')||0);return (useFile?theirs:mine||theirs)||'https://naver.me/574fRO0E'}})();
+
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}function save(){localStorage.setItem('saha_edit_time',Date.now());localStorage.setItem('saha_programs',JSON.stringify(programs));localStorage.setItem('saha_apps',JSON.stringify(apps));localStorage.setItem('saha_notices',JSON.stringify(notices));localStorage.setItem('saha_survey_responses',JSON.stringify(surveyResponses))}
+const TRACKS=[["Track① 취업 연계형 프로그램", ["신평장림산업단지 특화 취업 역량 강화 과정", "디지털 실전 역량 강화 패키지", "커리어 스타트 패키지", "초기청년 취업 필수 역량 압축 패키지"]], ["Track② 자기개발 프로그램", ["콘텐츠·미디어 활용 역량 강화 프로그램", "자기 이해·의사소통 역량 강화 프로그램", "외국어·생활 경제 기반 실용 역량 강화 프로그램"]], ["Track③ 자존감 회복 프로그램", ["힐링·창작 체험 프로그램", "감정 회복·마음 돌봄 프로그램", "관계·공감 스토리 프로그램"]]].map(x=>x[0]);
+function trackOf(c){const t=TRACKS;if(t.includes(c))return c;return c==='취업역량'?t[0]:c==='자기개발'?t[1]:t[2]}
+programs.forEach(p=>p.cat=trackOf(p.cat));
 function renderPrograms(){let q=(document.getElementById('programSearch')?.value||'').toLowerCase();let list=programs.filter(p=>(filter==='전체'||p.cat===filter)&&(`${p.title} ${p.desc} ${p.cat}`).toLowerCase().includes(q));document.getElementById('programCards').innerHTML=list.length?list.map(p=>`<article class="card"><div class="visual ${p.tone||''}"><span class="emoji">${p.icon||'📘'}</span><span class="state">${p.status}</span></div><div class="cardBody"><div class="meta">${p.cat}</div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><div class="cardFoot"><span>🗓 ${p.date} ${p.date!==p.end?'~ '+p.end:''}</span><button class="more" onclick="detail(${p.id})">자세히 보기 →</button></div></div></article>`).join(''):'<div class="empty">조건에 맞는 프로그램이 없습니다.</div>'}
 function setFilter(c,b){filter=c;document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderPrograms()}
-function detail(id){let p=programs.find(x=>x.id===id);if(!p)return;showModal('프로그램 상세',`<div class="meta">${esc(p.cat)} · ${p.status}</div><h2 style="font-size:25px;margin:8px 0">${esc(p.title)}</h2><p>${esc(p.desc)}</p><div class="notice">일정: ${p.date} ~ ${p.end}<br>시간: ${esc(p.time)}<br>장소: ${esc(p.place)}<br>모집 인원: ${p.capacity}명<br>신청 기간: ${esc(p.period)}</div><p style="font-size:12px;color:#71818a">신청 접수 후 센터에서 참여 자격 및 최종 참여 여부를 확인합니다.</p><button class="btn" ${p.status!=='모집 중'?'disabled style="opacity:.5"':''} onclick="application(${p.id})">${p.status==='모집 중'?'신청하기':'현재 신청할 수 없습니다'}</button>`)}
+function detail(id){let p=programs.find(x=>x.id===id);if(!p)return;showModal('프로그램 상세',`<div class="meta">${esc(p.cat)} · ${stateOf(p)}</div><h2 style="font-size:25px;margin:8px 0">${esc(p.title)}</h2><p style="white-space:pre-wrap;line-height:1.8">${esc(p.desc)}</p><div class="notice">일정: ${p.date} ~ ${p.end}<br>시간: ${esc(p.time)}<br>장소: ${esc(p.place)}<br>모집 인원: ${p.capacity}명<br>신청 기간: ${esc(p.period)}</div><p style="font-size:12px;color:#71818a">신청 접수 후 센터에서 참여 자격 및 최종 참여 여부를 확인합니다.</p><button class="btn" ${stateOf(p)!=='모집 중'?'disabled style="opacity:.5"':''} onclick="application(${p.id})">${stateOf(p)==='모집 중'?'신청하기':'현재 신청할 수 없습니다'}</button>`)}
 function application(id){let p=programs.find(x=>x.id===id);showModal('프로그램 신청',`<div class="notice">${esc(p.title)} · ${p.date} · ${esc(p.place)}</div><form id="applyForm" onsubmit="submitApp(event,${id})"><div class="formGrid"><div class="field"><label>성명 *</label><input name="name" required maxlength="30"></div><div class="field"><label>연락처 *</label><input name="phone" required placeholder="010-0000-0000" pattern="[0-9-]{9,14}"></div><div class="field"><label>생년월일 *</label><input name="birth" type="date" required></div><div class="field"><label>거주 지역 *</label><input name="area" required placeholder="예: 부산 사하구"></div><div class="field"><label>이메일 (선택)</label><input name="email" type="email"></div><div class="field"><label>현재 취업 상태</label><select name="status"><option>선택 안 함</option><option>미취업</option><option>재직 중</option><option>학생</option><option>기타</option></select></div><div class="field full"><label>신청 동기 (선택)</label><textarea name="reason" maxlength="500"></textarea></div></div><label class="check"><input type="checkbox" required> 개인정보 수집·이용 안내를 확인했으며 신청 접수를 위해 필요한 정보 처리에 동의합니다. *</label><div class="notice">시제품 안내: 현재 입력 정보는 이 브라우저의 저장공간에만 저장됩니다. 실제 개인정보를 입력하지 마세요. 정식 운영 전 개인정보 처리방침과 동의서가 별도로 마련되어야 합니다.</div><button class="btn" type="submit" style="margin-top:15px">신청서 제출</button></form>`)}
 function submitApp(e,id){e.preventDefault();let f=new FormData(e.target),p=programs.find(x=>x.id===id);apps.push({id:Date.now(),program:p.title,programId:id,name:f.get('name'),phone:f.get('phone'),birth:f.get('birth'),area:f.get('area'),email:f.get('email'),status:f.get('status'),reason:f.get('reason'),state:'접수',created:new Date().toLocaleString('ko-KR')});save();showModal('신청 접수 완료',`<div class="notice">프로그램 신청이 접수되었습니다.<br><b>${esc(p.title)}</b><br>접수일: ${new Date().toLocaleDateString('ko-KR')}</div><p style="font-size:13px">본 시제품은 실제 문자 발송이나 센터 접수 시스템과 연결되어 있지 않습니다. 정식 서비스에서는 담당자가 신청 내용을 확인한 뒤 참여 여부를 안내합니다.</p><button class="btn" onclick="closeModal()">확인</button>`);}
 function showModal(t,b){document.getElementById('modalTitle').textContent=t;document.getElementById('modalBody').innerHTML=b;document.getElementById('modal').classList.add('show')}function closeModal(){document.getElementById('modal').classList.remove('show')}
 function renderNotices(){document.getElementById('noticeList').innerHTML=notices.map(n=>`<li><span>${esc(n.title)}</span><span class="date">${esc(n.date)}</span></li>`).join('')||'<li>등록된 공지사항이 없습니다.</li>'}
-function renderCalendar(){let now=new Date(),y=now.getFullYear(),m=now.getMonth();document.getElementById('monthLabel').textContent=`${y}년 ${m+1}월`;let first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),a=['일','월','화','수','목','금','토'].map(x=>`<div class="day"><b>${x}</b></div>`).join('');for(let i=0;i<first;i++)a+='<div class="day"></div>';for(let d=1;d<=days;d++){let ds=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,ev=programs.filter(p=>p.date<=ds&&p.end>=ds);a+=`<div class="day ${ev.length?'event':''}"><b>${d}</b>${ev.map(p=>`<span title="${esc(p.title)}">${esc(p.title.slice(0,7))}</span>`).join('<br>')}</div>`}document.getElementById('calendar').innerHTML=a}
+function renderCalendar(){if(!document.getElementById('monthLabel'))return;let now=new Date(),y=now.getFullYear(),m=now.getMonth();document.getElementById('monthLabel').textContent=`${y}년 ${m+1}월`;let first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),a=['일','월','화','수','목','금','토'].map(x=>`<div class="day"><b>${x}</b></div>`).join('');for(let i=0;i<first;i++)a+='<div class="day"></div>';for(let d=1;d<=days;d++){let ds=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,ev=programs.filter(p=>p.date<=ds&&p.end>=ds);a+=`<div class="day ${ev.length?'event':''}"><b>${d}</b>${ev.map(p=>`<span title="${esc(p.title)}">${esc(p.title.slice(0,7))}</span>`).join('<br>')}</div>`}document.getElementById('calendar').innerHTML=a}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toast(t){let x=document.getElementById('toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2300)}
 function openAdmin(){let pw=prompt('시제품 관리자 비밀번호를 입력하세요. (데모: saha2026)');if(pw!=='saha2026'){toast('비밀번호가 올바르지 않습니다.');return}document.getElementById('publicSite').style.display='none';document.getElementById('adminArea').classList.add('show');renderAdmin('overview')}
 function exitAdmin(){document.getElementById('adminArea').classList.remove('show');document.getElementById('publicSite').style.display='block';window.location.reload()}
 function adminTab(tab,b){document.querySelectorAll('.side button').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');renderAdmin(tab)}
-function renderAdmin(tab){let el=document.getElementById('adminContent');if(tab==='overview'){el.innerHTML=`<h3>운영 현황</h3><div class="stats"><div class="stat"><small>등록 프로그램</small><b>${programs.length}</b></div><div class="stat"><small>신청 접수</small><b>${apps.length}</b></div><div class="stat"><small>모집 중</small><b>${programs.filter(p=>p.status==='모집 중').length}</b></div><div class="stat"><small>수요조사 응답</small><b>${surveyResponses.length}</b></div></div><p class="sub">최근 신청 내역</p>${apps.length?appTable():`<div class="empty">아직 신청 내역이 없습니다.</div>`}<p class="notice">데모 관리자: 비밀번호 saha2026 · 브라우저 로컬 저장 방식이며 실제 보안 인증이 아닙니다.</p>`}else if(tab==='programs'){el.innerHTML=`<h3>프로그램 관리</h3><div class="adminActions"><button class="btn mini" onclick="programForm()">+ 프로그램 등록</button></div>${programs.map(p=>`<div style="border-bottom:1px solid var(--line);padding:12px 0;display:flex;justify-content:space-between;gap:10px"><div><b>${esc(p.title)}</b><div class="sub">${p.cat} · ${p.date} · ${p.status}</div></div><div><button class="btn light mini" onclick="programForm(${p.id})">수정</button> <button class="btn light mini" onclick="deleteProgram(${p.id})">삭제</button></div></div>`).join('')}`}else if(tab==='posters'){el.innerHTML=`<h3>교육 프로그램 포스터 관리</h3><p class="sub">프로그램별 포스터 이미지를 등록하거나 교체할 수 있습니다. 등록한 포스터는 사용자 화면의 교육 프로그램 카드에 표시됩니다.</p>${programs.map(p=>`<div style="display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:14px 0"><div>${p.poster?`<img src="${p.poster}" style="width:92px;aspect-ratio:3/4;object-fit:cover;border-radius:8px">`:`<div class="posterPlaceholder" style="width:92px;border-radius:8px;padding:8px"><small>POSTER</small><b style="font-size:10px">${esc(p.title)}</b></div>`}</div><div><b>${esc(p.title)}</b><div class="sub">${esc(p.date)} · ${esc(p.status)}</div><div class="adminActions"><label class="btn mini" for="poster-${p.id}">포스터 업로드/교체</label><input id="poster-${p.id}" type="file" accept="image/*" style="display:none" onchange="savePoster(${p.id},this)">${p.poster?`<button class="btn light mini" onclick="removePoster(${p.id})">포스터 삭제</button>`:''}</div></div></div>`).join('')||'<div class="empty">등록된 프로그램이 없습니다.</div>'}<p class="notice" style="margin-top:14px">※ 포스터 파일은 이 브라우저에 저장되는 시제품 기능입니다. 실제 여러 관리자가 함께 사용하는 서비스에는 서버 저장소가 필요합니다.</p>`}else if(tab==='apps'){el.innerHTML=`<h3>신청자 관리</h3><div class="adminActions"><button class="btn mini" onclick="downloadApps()">엑셀용 CSV 다운로드</button></div>${apps.length?appTable(true):'<div class="empty">신청 내역이 없습니다.</div>'}`}else if(tab==='notices'){el.innerHTML=`<h3>공지사항 관리</h3><div class="adminActions"><button class="btn mini" onclick="noticeForm()">+ 공지 등록</button></div>${notices.map((n,i)=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><b>${esc(n.title)}</b> <span class="date">${esc(n.date)}</span> <button class="btn light mini" onclick="deleteNotice(${i})">삭제</button></div>`).join('')}`}else if(tab==='surveys'){el.innerHTML=surveyAdminHtml()}}
+function renderAdmin(tab){let el=document.getElementById('adminContent');if(tab==='overview'){el.innerHTML=`<h3>운영 현황</h3><div class="stats"><div class="stat"><small>등록 프로그램</small><b>${programs.length}</b></div><div class="stat"><small>신청 접수</small><b>${apps.length}</b></div><div class="stat"><small>모집 중</small><b>${programs.filter(p=>p.status==='모집 중').length}</b></div><div class="stat"><small>수요조사 응답</small><b>${surveyResponses.length}</b></div></div><p class="sub">최근 신청 내역</p>${apps.length?appTable():`<div class="empty">아직 신청 내역이 없습니다.</div>`}<p class="notice">데모 관리자: 비밀번호 saha2026 · 브라우저 로컬 저장 방식이며 실제 보안 인증이 아닙니다.</p>`}else if(tab==='programs'){el.innerHTML=`<h3>프로그램 관리</h3><div class="adminActions"><button class="btn mini" onclick="programForm()">+ 프로그램 등록</button></div>${programs.map(p=>`<div style="border-bottom:1px solid var(--line);padding:12px 0;display:flex;justify-content:space-between;gap:10px"><div><b>${esc(p.title)}</b><div class="sub">${p.cat} · ${p.date} · ${stateOf(p)}</div></div><div><button class="btn light mini" onclick="programForm(${p.id})">수정</button> <button class="btn light mini" onclick="deleteProgram(${p.id})">삭제</button></div></div>`).join('')}`}else if(tab==='posters'){el.innerHTML=`<h3>교육 프로그램 포스터 관리</h3><p class="sub">프로그램별 포스터 이미지를 등록하거나 교체할 수 있습니다. 등록한 포스터는 사용자 화면의 교육 프로그램 카드에 표시됩니다.</p>${programs.map(p=>`<div style="display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:14px 0"><div>${p.poster?`<img src="${p.poster}" style="width:92px;aspect-ratio:3/4;object-fit:cover;border-radius:8px">`:`<div class="posterPlaceholder" style="width:92px;border-radius:8px;padding:8px"><small>POSTER</small><b style="font-size:10px">${esc(p.title)}</b></div>`}</div><div><b>${esc(p.title)}</b><div class="sub">${esc(p.date)} · ${esc(p.status)}</div><div class="adminActions"><label class="btn mini" for="poster-${p.id}">포스터 업로드/교체</label><input id="poster-${p.id}" type="file" accept="image/*" style="display:none" onchange="savePoster(${p.id},this)">${p.poster?`<button class="btn light mini" onclick="removePoster(${p.id})">포스터 삭제</button>`:''}</div></div></div>`).join('')||'<div class="empty">등록된 프로그램이 없습니다.</div>'}<p class="notice" style="margin-top:14px">※ 포스터 파일은 이 브라우저에 저장되는 시제품 기능입니다. 실제 여러 관리자가 함께 사용하는 서비스에는 서버 저장소가 필요합니다.</p>`}else if(tab==='apps'){el.innerHTML=`<h3>신청자 관리</h3><div class="adminActions"><button class="btn mini" onclick="downloadApps()">엑셀용 CSV 다운로드</button></div>${apps.length?appTable(true):'<div class="empty">신청 내역이 없습니다.</div>'}`}else if(tab==='notices'){el.innerHTML=`<h3>공지사항 관리</h3><div class="adminActions"><button class="btn mini" onclick="noticeForm()">+ 공지 등록</button></div>${notices.map((n,i)=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><b>${esc(n.title)}</b> <span class="date">${esc(n.date)}</span> <button class="btn light mini" onclick="deleteNotice(${i})">삭제</button></div>`).join('')}`}else if(tab==='surveys'){el.innerHTML=surveyAdminHtml()}}
 function savePoster(id,input){let file=input.files&&input.files[0];if(!file)return;if(!file.type.startsWith('image/')){toast('이미지 파일을 선택해 주세요.');return}let reader=new FileReader();reader.onload=()=>{let img=new Image();img.onload=()=>{let maxW=1000,maxH=1400,scale=Math.min(1,maxW/img.width,maxH/img.height),canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);let p=programs.find(x=>x.id===id);if(!p)return;p.poster=canvas.toDataURL('image/jpeg',.82);save();renderAdmin('posters');toast('포스터를 저장했습니다. 화면에 반영하려면 새로고침해 주세요.')};img.src=reader.result};reader.readAsDataURL(file)}
 function removePoster(id){let p=programs.find(x=>x.id===id);if(p){delete p.poster;save();renderAdmin('posters');toast('포스터를 삭제했습니다. 화면에 반영하려면 새로고침해 주세요.')}}
 function appTable(full=false){return `<div style="overflow:auto"><table><thead><tr><th>신청자</th><th>프로그램</th><th>접수일</th><th>상태</th>${full?'<th>연락처</th>':''}</tr></thead><tbody>${apps.map(a=>`<tr><td>${esc(a.name)}</td><td>${esc(a.program)}</td><td>${esc(a.created)}</td><td>${full?`<select onchange="changeApp(${a.id},this.value)">${['접수','검토 중','참여 확정','대기','취소','불참','수료'].map(s=>`<option ${a.state===s?'selected':''}>${s}</option>`).join('')}</select>`:esc(a.state)}</td>${full?`<td>${esc(a.phone)}</td>`:''}</tr>`).join('')}</tbody></table></div>`}
 function changeApp(id,v){let a=apps.find(x=>x.id===id);if(a){a.state=v;save();toast('신청 상태를 변경했습니다.')}}
-function programForm(id){let p=programs.find(x=>x.id===id)||{title:'',cat:'취업역량',date:'2026-12-01',end:'2026-12-01',time:'14:00~17:00',place:'사하여성인력개발센터',capacity:15,period:'',status:'모집 예정',desc:'',icon:'📘',tone:'blue'};showModal(id?'프로그램 수정':'프로그램 등록',`<form onsubmit="saveProgram(event,${id||0})"><div class="formGrid"><div class="field full"><label>프로그램명 *</label><input name="title" required value="${esc(p.title)}"></div><div class="field"><label>분야</label><select name="cat">${['취업역량','자기개발','심리·정서','문화·여가'].map(x=>`<option ${p.cat===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="field"><label>모집 상태</label><select name="status">${['모집 예정','모집 중','모집 마감','교육 종료'].map(x=>`<option ${p.status===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="field"><label>시작일</label><input type="date" name="date" value="${p.date}"></div><div class="field"><label>종료일</label><input type="date" name="end" value="${p.end}"></div><div class="field"><label>교육 시간</label><input name="time" value="${esc(p.time)}"></div><div class="field"><label>모집 인원</label><input type="number" name="capacity" value="${p.capacity}" min="1"></div><div class="field full"><label>교육 장소</label><input name="place" value="${esc(p.place)}"></div><div class="field full"><label>모집 기간</label><input name="period" value="${esc(p.period)}"></div><div class="field full"><label>교육 소개</label><textarea name="desc">${esc(p.desc)}</textarea></div></div><button class="btn" type="submit">저장</button></form>`)}
-function saveProgram(e,id){e.preventDefault();let f=new FormData(e.target),p=Object.fromEntries(f.entries()),old=id?programs.find(x=>x.id===id):null;p.capacity=Number(p.capacity);p.id=id||Date.now();p.icon='📘';p.tone='blue';if(old&&old.poster)p.poster=old.poster;if(id)programs=programs.map(x=>x.id===id?p:x);else programs.unshift(p);save();closeModal();renderPrograms();renderCalendar();renderAdmin('programs');toast('프로그램을 저장했습니다.')}
+function programForm(id){let p=programs.find(x=>x.id===id)||{title:'',cat:'Track① 취업 연계형 프로그램',date:'2026-12-01',end:'2026-12-01',time:'14:00~17:00',place:'사하여성인력개발센터',capacity:15,period:'',status:'모집 예정',desc:'',icon:'📘',tone:'blue'};showModal(id?'프로그램 수정':'프로그램 등록',`<form onsubmit="saveProgram(event,${id||0})"><div class="formGrid"><div class="field full"><label>프로그램명 *</label><input name="title" required value="${esc(p.title)}"></div><div class="field"><label>분야</label><select name="cat">${['Track① 취업 연계형 프로그램','Track② 자기개발 프로그램','Track③ 자존감 회복 프로그램'].map(x=>`<option ${p.cat===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="field"><label>모집 상태</label><select name="status">${['모집 예정','모집 중','모집 마감','교육 마감'].map(x=>`<option ${p.status===x||(x==='교육 마감'&&p.status==='교육 종료')?'selected':''}>${x}</option>`).join('')}</select></div><div class="field"><label>시작일</label><input type="date" name="date" value="${p.date}"></div><div class="field"><label>종료일</label><input type="date" name="end" value="${p.end}"></div><div class="field"><label>교육 시간</label><input name="time" value="${esc(p.time)}"></div><div class="field"><label>모집 인원</label><input type="number" name="capacity" value="${p.capacity}" min="1"></div><div class="field full"><label>교육 장소</label><input name="place" value="${esc(p.place)}"></div><div class="field"><label>모집 시작일</label><input type="date" name="recruitStart" value="${recruitDates(p)[0]}"></div><div class="field"><label>모집 종료일</label><input type="date" name="recruitEnd" value="${recruitDates(p)[1]}"></div>${p.period&&!recruitDates(p)[0]?`<div class="field full"><small>기존에 입력한 모집 기간: ${esc(p.period)} (날짜를 고르면 바뀝니다)</small></div>`:''}<div class="field full"><label>교육 소개</label><textarea name="desc">${esc(p.desc)}</textarea></div></div><button class="btn" type="submit">저장</button></form>`)}
+function saveProgram(e,id){e.preventDefault();let f=new FormData(e.target),p=Object.fromEntries(f.entries()),old=id?programs.find(x=>x.id===id):null;if(p.recruitStart&&p.recruitEnd&&p.recruitEnd<p.recruitStart){toast('모집 종료일이 시작일보다 빠릅니다.');return}p.period=p.recruitStart||p.recruitEnd?`${p.recruitStart} ~ ${p.recruitEnd}`:(old&&!/\d{4}-\d{2}-\d{2}/.test(old.period||'')?old.period||'':'');p.capacity=Number(p.capacity);p.id=id||Date.now();p.icon='📘';p.tone='blue';if(old&&old.poster)p.poster=old.poster;if(id)programs=programs.map(x=>x.id===id?p:x);else programs.unshift(p);save();closeModal();renderPrograms();renderCalendar();renderAdmin('programs');toast('프로그램을 저장했습니다.')}
 function deleteProgram(id){if(!confirm('프로그램을 삭제할까요?'))return;programs=programs.filter(p=>p.id!==id);save();renderPrograms();renderCalendar();renderAdmin('programs')}
 function noticeForm(){showModal('공지사항 등록',`<form onsubmit="saveNotice(event)"><div class="field"><label>제목 *</label><input name="title" required></div><div class="field"><label>게시일</label><input name="date" type="date" value="${new Date().toISOString().slice(0,10)}"></div><button class="btn">등록</button></form>`)}function saveNotice(e){e.preventDefault();let f=new FormData(e.target);notices.unshift({title:f.get('title'),date:f.get('date')});save();closeModal();renderNotices();renderAdmin('notices')}function deleteNotice(i){notices.splice(i,1);save();renderNotices();renderAdmin('notices')}
 function downloadApps(){let rows=[['신청자','연락처','프로그램','접수일','상태'],...apps.map(a=>[a.name,a.phone,a.program,a.created,a.state])];let csv='\ufeff'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n');let blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='신청자_명단.csv';a.click();URL.revokeObjectURL(url)}
@@ -188,23 +205,23 @@ function home(){return `<div id="homeView">
 <section class="homeHero"><div class="wrap heroLayout">
 <div class="heroSlider" id="heroSlider">
 <div class="slide active"><div class="slideCopy"><span class="slideTag">SAHA YOUTH GROWTH PROJECT</span><h1>너의 가능성,<br><em>사하에서 시작!</em></h1><p>배움부터 취업, 새로운 경험까지.<br>사하구 청년성장프로젝트가 청년의 성장을 함께합니다.</p><div class="actions"><button class="btn" onclick="sitePage('aboutPage')">사업 소개 보기 →</button><button class="btn light" onclick="sitePage('programPage')">프로그램 안내</button></div><div class="hachiMark">🐆 <b>하치와 함께 성장해요</b></div></div><div class="slideVisual">🌱</div></div>
-<div class="slide"><div class="slideCopy"><span class="slideTag">PROGRAM · 모집 안내</span><h1>배우고 경험하며<br><em>한 걸음 더 성장하기</em></h1><p>취업역량부터 자기개발, 문화·여가까지<br>관심 있는 프로그램을 확인해 보세요.</p><div class="actions"><button class="btn" onclick="sitePage('programPage')">프로그램 안내 보기 →</button></div></div><div class="slideVisual">📚</div></div>
+<div class="slide"><div class="slideCopy"><span class="slideTag">PROGRAM · 모집 안내</span><h1>배우고 경험하며<br><em>한 걸음 더 성장하기</em></h1><p>취업 연계부터 자기개발, 자존감 회복까지<br>관심 있는 프로그램을 확인해 보세요.</p><div class="actions"><button class="btn" onclick="sitePage('programPage')">프로그램 안내 보기 →</button></div></div><div class="slideVisual">📚</div></div>
 <div class="slide"><div class="slideCopy"><span class="slideTag">YOUTH VOICE · 수요 조사</span><h1>청년이 원하는 교육,<br><em>함께 만들어가요</em></h1><p>관심 있는 교육과 필요한 지원을 알려주세요.<br>청년의 의견을 다음 프로그램에 반영합니다.</p><div class="actions"><button class="btn" onclick="openSurvey()">수요 조사 참여 →</button></div></div><div class="slideVisual">📝</div></div>
 <div class="slide"><div class="slideCopy"><span class="slideTag">NOTICE · 청년 소식</span><h1>놓치지 말아야 할<br><em>청년 소식과 일정</em></h1><p>모집 일정과 공지사항을 확인하고<br>필요한 정보를 빠르게 만나보세요.</p><div class="actions"><button class="btn" onclick="sitePage('noticePage')">공지 사항 보기 →</button></div></div><div class="slideVisual">📣</div></div>
 <div class="sliderControls"><button onclick="moveSlide(-1)">‹</button><span class="slideDots" id="slideDots">1 / 4</span><button onclick="moveSlide(1)">›</button></div></div>
 <aside class="miniCalendar"><div class="calTop"><button onclick="changeMonth(-1)">‹</button><h3 id="calMonth"></h3><button onclick="changeMonth(1)">›</button></div><div class="calGrid" id="miniCal"></div><p class="calHint">일정이 표시된 날짜를 누르면 교육 상세 내용을 확인할 수 있어요.</p></aside>
-</div><div class="wrap quickMenu"><button type="button" class="quickTile" style="background:var(--butter)" onclick="sitePage('programPage')"><i aria-hidden="true">📚</i><span><b>프로그램 신청</b><small>모집 중인 교육 보기</small></span></button><button type="button" class="quickTile" style="background:var(--mint)" onclick="sitePage('schedulePage')"><i aria-hidden="true">🗓️</i><span><b>교육 일정</b><small>이번 달 일정 확인</small></span></button><button type="button" class="quickTile" style="background:var(--sky)" onclick="openSurvey()"><i aria-hidden="true">💬</i><span><b>수요조사</b><small>듣고 싶은 교육 제안</small></span></button><button type="button" class="quickTile" style="background:var(--pink)" onclick="sitePage('galleryPage')"><i aria-hidden="true">📸</i><span><b>교육 사진</b><small>교육 현장 둘러보기</small></span></button></div>
+</div><div class="wrap quickMenu"><button type="button" class="quickTile" style="background:var(--butter)" onclick="sitePage('programPage')"><i aria-hidden="true">📚</i><span><b>프로그램 신청</b><small>모집 중인 교육 보기</small></span></button><button type="button" class="quickTile" style="background:var(--mint)" onclick="sitePage('schedulePage')"><i aria-hidden="true">🗓️</i><span><b>교육 일정</b><small>이번 달 일정 확인</small></span></button><button type="button" class="quickTile" style="background:var(--sky)" onclick="openSurvey()"><i aria-hidden="true">💬</i><span><b>수요조사</b><small>듣고 싶은 교육 제안</small></span></button><button type="button" class="quickTile" style="background:var(--pink)" onclick="sitePage('galleryPage')"><i aria-hidden="true">📸</i><span><b>성장 일기</b><small>교육 현장 둘러보기</small></span></button></div>
 </section>
 <div class="wrap homeSections">
-<section><div class="sectionHead"><div><div class="kicker">NOW OPEN</div><h2>교육 프로그램</h2></div><a class="more" href="#" onclick="sitePage('programPage');return false">전체 프로그램 보기 →</a></div><div class="cards" id="homePrograms"></div></section>
+<section><div class="sectionHead"><div><div class="kicker">NOW OPEN</div><h2>모집 중인 교육</h2></div><a class="more" href="#" onclick="sitePage('programPage');return false">전체 프로그램 보기 →</a></div><div class="cards" id="homePrograms"></div></section>
 <section><div class="sectionHead"><div><div class="kicker">NOTICE</div><h2>공지 사항</h2><p class="sub">청년성장프로젝트의 새로운 소식을 확인하세요.</p></div><a class="more" href="#" onclick="sitePage('noticePage');return false">공지 사항 더 보기 →</a></div><div class="panel noticeRows" id="homeNotices"></div></section>
-<section><div class="sectionHead"><div><div class="kicker">GROWING MOMENTS</div><h2>최근 교육 사진</h2><p class="sub">함께 배우고 도전한 순간을 소개합니다.</p></div><a class="more" href="#" onclick="sitePage('galleryPage');return false">사진 전체 보기 →</a></div><div class="sg-grid" id="homeGallery"></div></section>
+<section><div class="sectionHead"><div><div class="kicker">GROWING MOMENTS</div><h2>성장 일기</h2><p class="sub">함께 배우고 도전한 순간을 소개합니다.</p></div><a class="more" href="#" onclick="sitePage('galleryPage');return false">사진 전체 보기 →</a></div><div class="sg-grid" id="homeGallery"></div></section>
 </div></div>`}
 function pageShell(id,title,kicker,body){return `<section class="pageView" id="${id}"><div class="wrap"><div class="breadcrumb"><a href="#" onclick="siteHome();return false">홈</a>　›　${title}</div><div class="pageHero"><span class="kicker">${kicker}</span><h1>${title}</h1><p>사하구 청년성장프로젝트와 함께하는 다양한 정보와 활동을 확인해 보세요.</p></div><div class="pageContent">${body}</div></div></section>`}
 function pages(){
 return [
-pageShell('aboutPage','사업 소개','ABOUT SAHA YOUTH',`<div class="panel"><span class="kicker">PROJECT OVERVIEW</span><h2>청년의 내일을 여는 맞춤형 성장 지원</h2><p class="pageIntro">청년성장프로젝트(청년카페)는 부산지역 내 미취업 청년을 대상으로 청년 공간 인프라 제공, 초기 상담, 맞춤형 교육 프로그램, 청년 고용정책 연계 등을 지원하는 사업입니다.</p><div class="two" style="margin-top:18px"><div><b>참여 대상</b><p class="sub">부산지역 내 미취업 청년(만 15세 이상 39세 이하)</p></div><div><b>사업 기간</b><p class="sub">2026. 3. 1. ~ 2026. 12. 31.</p></div></div></div><div class="panel" style="margin-top:18px"><h3>사업 추진 프로세스</h3><div class="infoSteps"><div class="infoStep"><b>STEP 01 · 초기 상담</b><span>전문인력과 1:1 상담을 통해 취업준비도와 진로 상태를 파악하고 대상별 맞춤형 교육을 연계합니다.</span></div><div class="infoStep"><b>STEP 02 · 맞춤형 교육 프로그램</b><span>취업 연계형, 자기개발, 자존감 회복 등 유형별 맞춤 교육을 운영합니다.</span></div><div class="infoStep"><b>STEP 03 · 정책 연계</b><span>국민취업지원제도, 미래내일 일경험 지원사업 등 청년 고용정책 정보를 안내하고 연계합니다.</span></div></div></div><div style="margin-top:28px"><span class="kicker">TRACK PROGRAM</span><h2>Track 주제별 교육 프로그램</h2><p class="sub">사업 소개 자료의 교육 유형과 세부 주제를 기준으로 구성했습니다.</p><div class="trackGrid"><article class="trackCard"><span class="trackNo">TRACK 01</span><h3>취업 연계형</h3><span class="trackHours">16시간</span><ul><li>신평장림산업단지 특화 취업 역량 강화 과정</li><li>디지털 실전 역량 강화 패키지</li><li>커리어 스타트 패키지</li><li>초기청년 취업 필수 역량 압축 패키지</li></ul></article><article class="trackCard"><span class="trackNo">TRACK 02</span><h3>자기개발</h3><span class="trackHours">12시간</span><ul><li>콘텐츠·미디어 활용 역량 강화 프로그램</li><li>자기 이해·의사소통 역량 강화 프로그램</li><li>외국어·생활 경제 기반 실용 역량 강화 프로그램</li></ul></article><article class="trackCard"><span class="trackNo">TRACK 03</span><h3>자존감 회복</h3><span class="trackHours">8시간</span><ul><li>힐링·창작 체험 프로그램</li><li>감정 회복·마음 돌봄 프로그램</li><li>관계·공감 스토리 프로그램</li></ul></article></div></div><div class="panel" style="margin-top:26px"><h3>운영기관 안내</h3><b>사하여성인력개발센터</b><p class="sub">부산광역시 사하구 낙동대로 314, KT별관 3층(괴정동) · 평일 09:00~18:00</p><p class="sub">문의 070-8858-5788</p></div>`),
-pageShell('programPage','프로그램 안내','PROGRAM',`<p class="pageIntro">취업 역량 강화, 자기개발, 심리·정서, 문화·여가 등 다양한 프로그램을 확인하고 상세 내용에서 신청할 수 있습니다.</p><div class="filters" id="filters"><button class="chip active" data-cat="전체" onclick="setFilter('전체',this)">전체</button><button class="chip" data-cat="취업역량" onclick="setFilter('취업역량',this)">취업역량</button><button class="chip" data-cat="자기개발" onclick="setFilter('자기개발',this)">자기개발</button><button class="chip" data-cat="심리·정서" onclick="setFilter('심리·정서',this)">심리·정서</button><button class="chip" data-cat="문화·여가" onclick="setFilter('문화·여가',this)">문화·여가</button></div><input id="programSearch" class="search" placeholder="프로그램 검색" oninput="renderPrograms()" style="margin-bottom:18px"><div class="cards" id="programCards"></div>`),
+pageShell('aboutPage','사업 소개','ABOUT SAHA YOUTH',`<div class="panel"><span class="kicker">PROJECT OVERVIEW</span><h2>청년의 내일을 여는 맞춤형 성장 지원</h2><p class="pageIntro">청년성장프로젝트(청년카페)는 부산지역 내 미취업 청년을 대상으로 청년 공간 인프라 제공, 초기 상담, 맞춤형 교육 프로그램, 청년 고용정책 연계 등을 지원하는 사업입니다.</p><div class="two" style="margin-top:18px"><div><b>참여 대상</b><p class="sub">부산지역 내 미취업 청년(만 15세 이상 39세 이하)</p></div><div><b>사업 기간</b><p class="sub">2026. 3. 1. ~ 2026. 12. 31.</p></div></div></div><div class="panel procPanel" style="margin-top:18px"><h3>사업 추진 프로세스</h3><div class="infoSteps"><div class="infoStep"><svg viewBox="0 0 96 96" aria-hidden="true" fill="none" stroke="#0d1f40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="48" cy="48" r="46" fill="#fff" stroke="#dde6f2" stroke-width="2"/><path d="M22 28h34a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H36l-10 9v-9h-4a4 4 0 0 1-4-4V32a4 4 0 0 1 4-4z"/><path d="M64 42h10a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-3v8l-9-8H49a4 4 0 0 1-4-4v-2" stroke="#f28c28"/><path d="M28 41h.1M39 41h.1M50 41h.1" stroke-width="5"/></svg><em>STEP 01</em><b>초기 상담</b><span>전문인력과 1:1 상담을 통해 취업준비도와 진로 상태를 파악하고 대상별 맞춤형 교육을 연계합니다.</span></div><div class="infoStep"><svg viewBox="0 0 96 96" aria-hidden="true" fill="none" stroke="#0d1f40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="48" cy="48" r="46" fill="#fff" stroke="#dde6f2" stroke-width="2"/><rect x="21" y="24" width="54" height="38" rx="4"/><path d="M14 71h68"/><path d="M33 52l10-10 7 6 13-14" stroke="#f28c28" stroke-width="4"/><path d="M55 34h8v8" stroke="#f28c28" stroke-width="4"/></svg><em>STEP 02</em><b>맞춤형 교육 프로그램</b><span>취업 연계형, 자기개발, 자존감 회복 등 유형별 맞춤 교육을 운영합니다.</span></div><div class="infoStep"><svg viewBox="0 0 96 96" aria-hidden="true" fill="none" stroke="#0d1f40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="48" cy="48" r="46" fill="#fff" stroke="#dde6f2" stroke-width="2"/><circle cx="29" cy="64" r="10"/><circle cx="67" cy="64" r="10"/><circle cx="48" cy="30" r="10" stroke="#f28c28" fill="#fff3e6"/><path d="M43 39l-9 16M53 39l9 16M39 64h18"/></svg><em>STEP 03</em><b>정책 연계</b><span>국민취업지원제도, 미래내일 일경험 지원사업 등 청년 고용정책 정보를 안내하고 연계합니다.</span></div></div></div><div style="margin-top:28px"><span class="kicker">TRACK PROGRAM</span><h2>Track 주제별 교육 프로그램</h2><p class="sub">세 가지 트랙의 프로그램을 한눈에 확인하세요.</p><div class="trackGrid"><article class="trackCard"><span class="trackNo">TRACK 01</span><h3>취업 연계형</h3><span class="trackHours">16시간</span><ul><li>신평장림산업단지 특화 취업 역량 강화 과정</li><li>디지털 실전 역량 강화 패키지</li><li>커리어 스타트 패키지</li><li>초기청년 취업 필수 역량 압축 패키지</li></ul></article><article class="trackCard"><span class="trackNo">TRACK 02</span><h3>자기개발</h3><span class="trackHours">12시간</span><ul><li>콘텐츠·미디어 활용 역량 강화 프로그램</li><li>자기 이해·의사소통 역량 강화 프로그램</li><li>외국어·생활 경제 기반 실용 역량 강화 프로그램</li></ul></article><article class="trackCard"><span class="trackNo">TRACK 03</span><h3>자존감 회복</h3><span class="trackHours">8시간</span><ul><li>힐링·창작 체험 프로그램</li><li>감정 회복·마음 돌봄 프로그램</li><li>관계·공감 스토리 프로그램</li></ul></article></div></div><div class="panel" style="margin-top:26px"><h3>운영기관 안내</h3><b>사하여성인력개발센터</b><p class="sub">부산광역시 사하구 낙동대로 314, KT별관 3층(괴정동) · 평일 09:00~18:00</p><p class="sub">문의 070-8858-5788</p></div>`),
+pageShell('programPage','프로그램 안내','PROGRAM',`<p class="pageIntro">모집 상태별로 교육을 확인하고, 자세히 보기에서 신청할 수 있습니다.</p><div class="filters" id="filters"><button class="chip active" data-cat="전체" onclick="setFilter('전체',this)">전체</button><button class="chip" data-cat="모집 중" onclick="setFilter('모집 중',this)">모집 중</button><button class="chip" data-cat="모집 마감" onclick="setFilter('모집 마감',this)">모집 마감</button><button class="chip" data-cat="교육 마감" onclick="setFilter('교육 마감',this)">교육 마감</button></div><input id="programSearch" class="search" placeholder="프로그램 검색" oninput="renderPrograms()" style="margin-bottom:18px"><div id="programCards"></div>`),
 pageShell('schedulePage','교육 일정','EDUCATION SCHEDULE',`<p class="pageIntro">월별 교육 일정을 확인할 수 있습니다. 일정이 표시된 날짜를 선택하면 프로그램별 상세 정보를 확인할 수 있습니다.</p><div class="panel"><div class="calTop"><button onclick="changePageMonth(-1)">‹</button><h3 id="pageCalMonth"></h3><button onclick="changePageMonth(1)">›</button></div><div class="calGrid" id="pageCalendar"></div></div><div class="panel" style="margin-top:18px"><h3>전체 교육 일정</h3><div id="scheduleList" class="detailList"></div></div>`),
 pageShell('policyPage','청년 정책','YOUTH POLICY',`<p class="pageIntro">취업 역량 개발과 주거·생활 안정을 돕는 주요 청년 정책 네 가지를 안내합니다. 정책명을 누르면 핵심 내용을 확인할 수 있으며, 바로가기 버튼을 통해 공식 안내 페이지로 이동할 수 있습니다.</p><div class="policyCards">
 <article class="panel policyCard"><button class="policyToggle" type="button" onclick="policyToggle('policyNaeil')" aria-expanded="false"><span><small>직업훈련·역량개발</small><b>국민내일배움카드</b></span><span class="policyArrow" id="policyNaeilArrow">＋</span></button><div class="policyDetail" id="policyNaeil" hidden><p>직업능력 개발이 필요한 국민이 직업훈련에 참여할 수 있도록 훈련비를 지원하는 제도입니다.</p><ul><li>기본 300만 원의 훈련비 지원</li><li>지원 대상과 요건에 따라 최대 200만 원 추가 지원 가능</li><li>카드 유효기간 5년</li></ul><p class="policyNote">훈련과정별 자비부담금과 발급 가능 여부는 개인별 요건에 따라 달라집니다.</p><a class="btn mini" href="https://www.work24.go.kr/hr/h/a/1100/selectIssuGudn.do" target="_blank" rel="noopener noreferrer">고용24에서 자세히 보기 ↗</a></div></article>
@@ -213,8 +230,10 @@ pageShell('policyPage','청년 정책','YOUTH POLICY',`<p class="pageIntro">취�
 <article class="panel policyCard"><button class="policyToggle" type="button" onclick="policyToggle('policyJob')" aria-expanded="false"><span><small>통합 취업지원</small><b>국민취업지원제도</b></span><span class="policyArrow" id="policyJobArrow">＋</span></button><div class="policyDetail" id="policyJob" hidden><p>취업을 원하는 사람에게 1:1 상담, 직업훈련, 일경험 등 취업지원서비스를 제공하고, 유형에 따라 구직활동에 필요한 수당을 지원하는 제도입니다.</p><ul><li>개인별 취업활동계획 수립 및 취업 상담</li><li>직업훈련·일경험·취업알선 등 서비스 연계</li><li>Ⅰ유형 구직촉진수당, Ⅱ유형 취업활동비용 등 유형별 지원</li></ul><p class="policyNote">참여 유형과 수당 지급 여부는 연령·소득·재산·취업경험 등 자격 심사 결과에 따라 결정됩니다.</p><a class="btn mini" href="https://www.work24.go.kr/cm/c/f/1100/selecSystInfo.do?systClId=SC00000206&systCnntId=CI00001026&systId=SI00000316" target="_blank" rel="noopener noreferrer">고용24에서 자세히 보기 ↗</a></div></article>
 </div><p class="notice" style="margin-top:18px">※ 정책 정보는 공식 안내 페이지를 바탕으로 요약했습니다. 지원 대상·금액·신청 기간은 변경될 수 있으므로 신청 전 반드시 각 공식 홈페이지의 최신 공고를 확인해 주세요.</p>`),
 
-pageShell('cafePage','청년 카페','YOUTH CAFE',`<p class="pageIntro">청년이 자유롭게 머물며 교류하고, 학습과 활동을 이어갈 수 있도록 청년 공간을 운영합니다. 아래에서 공간별 위치와 운영시간을 확인할 수 있습니다.</p><div class="mapGrid"><article class="mapCard"><iframe loading="lazy" title="사하청년공간 청신호 지도" src="https://maps.google.com/maps?q=%EB%B6%80%EC%82%B0%20%EC%82%AC%ED%95%98%EA%B5%AC%20%EB%82%99%EB%8F%99%EB%8C%80%EB%A1%9C%20413&t=&z=16&ie=UTF8&iwloc=&output=embed"></iframe><div class="mapInfo"><h4>사하청년공간 청신호</h4><p>부산광역시 사하구 낙동대로 413, 2층(하단동)</p><p>연중 13:00~22:00(공휴일 포함)</p><p>공유카페, 미팅룸 등 공간 무료 개방</p><p>문의 051-271-0191</p><a class="more" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%82%AC%ED%95%98%EC%B2%AD%EB%85%84%EA%B3%B5%EA%B0%84%20%EC%B2%AD%EC%8B%A0%ED%98%B8">네이버 지도에서 보기 →</a></div></article><article class="mapCard"><iframe loading="lazy" title="사하구 청년창업지원센터 지도" src="https://maps.google.com/maps?q=%EB%B6%80%EC%82%B0%20%EC%82%AC%ED%95%98%EA%B5%AC%20%ED%95%98%EC%8B%A0%EC%A4%91%EC%95%99%EB%A1%9C%20324&t=&z=16&ie=UTF8&iwloc=&output=embed"></iframe><div class="mapInfo"><h4>사하구 청년창업지원센터</h4><p>부산광역시 사하구 하신중앙로 324, 2층(하단동)</p><p>월~금 09:00~22:00</p><p>스터디룸, 미팅룸, 시제품 제작실, 세미나실 등 공간 무료 개방</p><p>문의 051-201-0191</p><a class="more" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%82%AC%ED%95%98%EA%B5%AC%20%EC%B2%AD%EB%85%84%EC%B0%BD%EC%97%85%EC%A7%80%EC%9B%90%EC%84%BC%ED%84%B0">네이버 지도에서 보기 →</a></div></article><article class="mapCard"><iframe loading="lazy" title="사하여성인력개발센터 지도" src="https://maps.google.com/maps?q=%EB%B6%80%EC%82%B0%20%EC%82%AC%ED%95%98%EA%B5%AC%20%EB%82%99%EB%8F%99%EB%8C%80%EB%A1%9C%20314&t=&z=16&ie=UTF8&iwloc=&output=embed"></iframe><div class="mapInfo"><h4>사하여성인력개발센터</h4><p>부산광역시 사하구 낙동대로 314, KT별관 3층(괴정동)</p><p>월~금 09:00~18:00</p><p>강의실, 상담실 등</p><p>문의 070-8858-5788</p><a class="more" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%82%AC%ED%95%98%EC%97%AC%EC%84%B1%EC%9D%B8%EB%A0%A5%EA%B0%9C%EB%B0%9C%EC%84%BC%ED%84%B0">네이버 지도에서 보기 →</a></div></article></div><p class="notice" style="margin-top:18px">※ 공간 운영시간 및 시설 정보는 첨부된 2026년 사업 소개 자료를 기준으로 기재했습니다. 방문 전 운영기관에 이용 가능 여부를 확인해 주세요.</p>`),
-pageShell('galleryPage','교육 사진','GALLERY',`<p class="pageIntro">청년성장프로젝트에서 진행한 교육과 활동의 모습을 소개합니다.</p><div id="allGallery"></div>`),
+pageShell('cafePage','사하청년공간 청신호','YOUTH CAFE',`<div class="spaceTabs"><button type="button" onclick="sitePage('cafePage')" aria-current="page">사하청년공간 청신호</button><button type="button" onclick="sitePage('cafeStartupPage')">사하구 청년창업지원센터</button><button type="button" onclick="sitePage('cafeWomanPage')">사하여성인력개발센터</button></div><div id="cafeIntro"><h2 class="spaceTitle">공간 소개</h2><p class="pageIntro">청년이 자유롭게 머물며 교류하고 활동할 수 있는 공간입니다. 공유카페, 미팅룸 등을 무료로 개방합니다.</p><div class="spacePhotos"><figure>공간 사진 준비 중</figure><figure>공간 사진 준비 중</figure><figure>공간 사진 준비 중</figure></div></div><div id="cafeMap"><h2 class="spaceTitle">위치</h2><article class="mapCard spaceMap"><iframe loading="lazy" title="사하청년공간 청신호 지도" src="https://maps.google.com/maps?q=35.1034553,128.9730445&z=17&hl=ko&output=embed"></iframe><div class="mapInfo"><h4>사하청년공간 청신호</h4><p>부산광역시 사하구 낙동대로 413, 2층(하단동)</p><p>연중 13:00~22:00(공휴일 포함)</p><p>공유카페, 미팅룸 등 공간 무료 개방</p><p>문의 051-271-0191</p><a class="more" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%82%AC%ED%95%98%EC%B2%AD%EB%85%84%EA%B3%B5%EA%B0%84%20%EC%B2%AD%EC%8B%A0%ED%98%B8">네이버 지도에서 보기 →</a></div></article></div><p class="notice" style="margin-top:18px">※ 방문 전 운영기관에 이용 가능 여부를 확인해 주세요.</p>`),
+pageShell('cafeStartupPage','사하구 청년창업지원센터','YOUTH CAFE',`<div class="spaceTabs"><button type="button" onclick="sitePage('cafePage')">사하청년공간 청신호</button><button type="button" onclick="sitePage('cafeStartupPage')" aria-current="page">사하구 청년창업지원센터</button><button type="button" onclick="sitePage('cafeWomanPage')">사하여성인력개발센터</button></div><div id="cafeStartupPageIntro"><h2 class="spaceTitle">공간 소개</h2><p class="pageIntro">스터디룸, 미팅룸, 시제품 제작실, 세미나실 등의 공간을 무료로 개방합니다.</p><div class="spacePhotos"><figure>공간 사진 준비 중</figure><figure>공간 사진 준비 중</figure><figure>공간 사진 준비 중</figure></div></div><div id="cafeStartupPageMap"><h2 class="spaceTitle">위치</h2><article class="mapCard spaceMap"><iframe loading="lazy" title="사하구 청년창업지원센터 지도" src="https://maps.google.com/maps?q=35.1047175,128.9658923&z=17&hl=ko&output=embed"></iframe><div class="mapInfo"><h4>사하구 청년창업지원센터</h4><p>부산광역시 사하구 하신중앙로 324, 2층(하단동)</p><p>월~금 09:00~22:00</p><p>스터디룸, 미팅룸, 시제품 제작실, 세미나실 등 공간 무료 개방</p><p>문의 051-201-0191</p><a class="more" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%82%AC%ED%95%98%EA%B5%AC%20%EC%B2%AD%EB%85%84%EC%B0%BD%EC%97%85%EC%A7%80%EC%9B%90%EC%84%BC%ED%84%B0">네이버 지도에서 보기 →</a></div></article></div><p class="notice" style="margin-top:18px">※ 방문 전 운영기관에 이용 가능 여부를 확인해 주세요.</p>`),
+pageShell('cafeWomanPage','사하여성인력개발센터','YOUTH CAFE',`<div class="spaceTabs"><button type="button" onclick="sitePage('cafePage')">사하청년공간 청신호</button><button type="button" onclick="sitePage('cafeStartupPage')">사하구 청년창업지원센터</button><button type="button" onclick="sitePage('cafeWomanPage')" aria-current="page">사하여성인력개발센터</button></div><div id="cafeWomanPageIntro"><h2 class="spaceTitle">공간 소개</h2><p class="pageIntro">강의실, 상담실 등을 갖춘 청년성장프로젝트 운영기관입니다.</p><div class="spacePhotos"><figure>공간 사진 준비 중</figure><figure>공간 사진 준비 중</figure><figure>공간 사진 준비 중</figure></div></div><div id="cafeWomanPageMap"><h2 class="spaceTitle">위치</h2><article class="mapCard spaceMap"><iframe loading="lazy" title="사하여성인력개발센터 지도" src="https://maps.google.com/maps?q=35.0996905,128.9821826&z=17&hl=ko&output=embed"></iframe><div class="mapInfo"><h4>사하여성인력개발센터</h4><p>부산광역시 사하구 낙동대로 314, KT별관 3층(괴정동)</p><p>월~금 09:00~18:00</p><p>강의실, 상담실 등</p><p>문의 070-8858-5788</p><a class="more" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%82%AC%ED%95%98%EC%97%AC%EC%84%B1%EC%9D%B8%EB%A0%A5%EA%B0%9C%EB%B0%9C%EC%84%BC%ED%84%B0">네이버 지도에서 보기 →</a></div></article></div><p class="notice" style="margin-top:18px">※ 방문 전 운영기관에 이용 가능 여부를 확인해 주세요.</p>`),
+pageShell('galleryPage','성장 일기','GALLERY',`<p class="pageIntro">청년성장프로젝트에서 진행한 교육과 활동의 모습을 소개합니다.</p><div id="allGallery"></div>`),
 pageShell('noticePage','공지 사항','NOTICE',`<p class="pageIntro">프로그램 모집, 일정 변경, 센터 소식 등 청년성장프로젝트의 주요 안내를 확인하세요.</p><div class="panel noticeRows" id="allNotices"></div>`)
 ].join('')}
 function footer(){return `<footer class="siteFooter"><div class="wrap foot"><div class="footOrg"><b style="color:var(--navy);font-size:14px">사하여성인력개발센터</b><span>사하구 청년성장프로젝트 운영기관</span><span>문의 070-8858-5788</span></div><div class="footNotice">본 사이트는 1차 개발 시제품입니다. 정식 운영 전 서버·보안·개인정보 처리 체계 구축이 필요합니다.<br><button class="adminEntry" onclick="openAdmin()">관리자 페이지</button></div></div></footer>`}
@@ -224,8 +243,9 @@ window.sitePage=function(id){page=id;document.getElementById('homeView').style.d
 window.policyToggle=function(id){let el=document.getElementById(id);if(!el)return;let opening=el.hidden;el.hidden=!opening;let btn=el.parentElement.querySelector('.policyToggle');if(btn)btn.setAttribute('aria-expanded',String(opening));let arrow=document.getElementById(id+'Arrow');if(arrow)arrow.textContent=opening?'－':'＋';};
 window.siteHome();
 function activePrograms(){return programs.filter(p=>['모집 중','교육 중','진행 중'].includes(p.status))}
-function card(p){return `<article class="card posterCard">${p.poster?`<img class="posterImage" src="${p.poster}" alt="${esc(p.title)} 포스터">`:`<div class="posterPlaceholder"><span class="posterTag">SAHA YOUTH · EDUCATION</span><strong>${esc(p.title)}</strong><small>${esc(p.cat)} · ${esc(p.date)}</small></div>`}<div class="cardBody"><div class="meta">${esc(p.cat)} · ${esc(p.status)}</div><h3>${esc(p.title)}</h3><div class="cardFoot"><span>🗓 ${esc(p.date)} ${p.date!==p.end?'~ '+esc(p.end):''}</span><button class="more" onclick="detail(${p.id})">자세히 보기 →</button></div></div></article>`}
-function drawHome(){let hp=document.getElementById('homePrograms');let list=activePrograms();hp.innerHTML=list.length?list.slice(0,3).map(card).join(''):`<div class="empty">현재 모집 중인 프로그램이 없습니다. 전체 프로그램에서 예정 일정을 확인해 주세요.</div>`;drawNotices('homeNotices',3);drawGallery('homeGallery',3)}
+function trackCards(match){return programs.filter(match).sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(p=>card(p).replace('class="card posterCard"','class="card posterCard t'+(TRACKS.indexOf(p.cat)+1)+'"')).join('')}
+function card(p){return `<article class="card posterCard">${p.poster?`<img class="posterImage" src="${p.poster}" alt="${esc(p.title)} 포스터">`:`<div class="posterPlaceholder"><span class="posterTag">SAHA YOUTH · EDUCATION</span><strong>${esc(p.title)}</strong><small>${esc(p.cat)} · ${esc(p.date)}</small></div>`}<div class="cardBody"><div class="meta">${esc(p.cat)} · ${esc(stateOf(p))}</div><h3>${esc(p.title)}</h3><div class="cardFoot"><span>🗓 ${esc(p.date)} ${p.date!==p.end?'~ '+esc(p.end):''}</span><button class="more" onclick="detail(${p.id})">자세히 보기 →</button></div></div></article>`}
+function drawHome(){document.getElementById('homePrograms').innerHTML=trackCards(p=>stateOf(p)==='모집 중')||'<div class=empty>현재 모집 중인 교육이 없습니다.</div>';drawNotices('homeNotices',3);drawGallery('homeGallery',3)}
 function drawNotices(id,limit=99){let el=document.getElementById(id);if(!el)return;el.innerHTML=notices.slice(0,limit).map((n,i)=>`<button class="noticeRow" onclick="showNotice(${i})"><b>${esc(n.title)}</b><small>${esc(n.date)}</small></button>`).join('')||'<div class="empty">등록된 공지사항이 없습니다.</div>'}
 function showNotice(i){let n=notices[i];if(!n)return;showModal('공지 사항',`<h2 style="font-size:23px">${esc(n.title)}</h2><p class="date">${esc(n.date)}</p><div class="notice" style="margin-top:18px">공지 상세 내용은 운영기관에서 등록한 안내문을 통해 확인할 수 있습니다.</div>`)}
 function drawGallery(id){if(window.SahaGallery)SahaGallery.draw(id)}
@@ -292,7 +312,10 @@ function surveyAdminHtml(){return `<h3>수요조사 관리</h3><p class="sub">�
 window.viewSurvey=function(id){let r=surveyResponses.find(x=>x.id===id);if(!r)return;let group=(title,arr,etc)=>`<div class="surveyResultGroup"><b>${title}</b><p>${arr&&arr.length?arr.map(esc).join('<br>'):'선택 없음'}</p>${etc?`<p>기타 의견: ${esc(etc)}</p>`:''}</div>`;showModal('수요조사 응답 상세',`<div class="surveyResultGroup"><b>기본 정보</b><p>연령: ${esc(r.age)}<br>성별: ${esc(r.gender)}<br>거주 지역: ${esc(r.area)}<br>제출일: ${esc(r.created)}</p></div>${group('취업 관련 프로그램',r.employment,r.employmentEtc)}${group('자기개발 프로그램',r.selfDevelopment,r.selfDevelopmentEtc)}${group('자존감 회복 프로그램',r.recovery,r.recoveryEtc)}<div class="surveyResultGroup"><b>추가 교육 제안</b><p>${esc(r.freeIdea||'작성 내용 없음')}</p></div>`)};
 window.downloadSurveyCsv=function(){let header=['제출일','연령대','성별','거주지역','취업 프로그램','취업 기타','자기개발 프로그램','자기개발 기타','자존감 회복 프로그램','자존감 회복 기타','추가 제안'];let rows=[header,...surveyResponses.map(r=>[r.created,r.age,r.gender,r.area,(r.employment||[]).join(' / '),r.employmentEtc,(r.selfDevelopment||[]).join(' / '),r.selfDevelopmentEtc,(r.recovery||[]).join(' / '),r.recoveryEtc,r.freeIdea])];let csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');let blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='청년성장프로젝트_수요조사_응답.csv';a.click();URL.revokeObjectURL(url)};
 
-window.renderPrograms=function(){let q=(document.getElementById('programSearch')?.value||'').toLowerCase();let list=programs.filter(p=>(filter==='전체'||p.cat===filter)&&(`${p.title} ${p.desc} ${p.cat}`).toLowerCase().includes(q));let el=document.getElementById('programCards');if(el)el.innerHTML=list.length?list.map(card).join(''):'<div class="empty">조건에 맞는 프로그램이 없습니다.</div>'};
+window.renderPrograms=function(){const el=document.getElementById('programCards');if(!el)return;const q=(document.getElementById('programSearch')?.value||'').toLowerCase();
+el.innerHTML=GROUPS.filter(g=>filter==='전체'||filter===g).map(g=>{const cards=trackCards(p=>stateOf(p)===g&&(p.title+' '+p.desc+' '+p.cat).toLowerCase().includes(q));
+if(!cards&&(g==='모집 예정'||q&&filter==='전체'))return '';
+return `<section class="stateGroup"><h2 class="stateTitle">${g}</h2><div class="cards">${cards||'<div class="empty">해당하는 교육이 없습니다.</div>'}</div></section>`}).join('')||'<div class="empty">조건에 맞는 프로그램이 없습니다.</div>'};
 window.setFilter=function(c,b){filter=c;document.querySelectorAll('#programPage .chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderPrograms()};
 window.drawNotices=drawNotices;window.drawGallery=drawGallery;
 drawMini();drawHome();
@@ -641,6 +664,7 @@ function refresh(){home();list();if($('sgAdmin'))admin()}
 
 function view(id){
   const all=sorted(),i=all.findIndex(p=>p.id===id),p=all[i];if(!p)return;
+  if(!document.getElementById('galleryPage').classList.contains('show'))sitePage('galleryPage');
   const row=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:'';
   const near=(label,x)=>x?`<button onclick="SahaGallery.open(${Number(x.id)})"><b>${label}</b>　${esc(x.title)}</button>`:'';
   $('allGallery').innerHTML=`<article class="sg-view"><div class="date">${esc(p.date)}</div><h2>${esc(p.title)}</h2>
@@ -655,14 +679,14 @@ function view(id){
 
 /* ───── 관리자 ───── */
 function admin(){
-  $('adminContent').innerHTML=`<div id="sgAdmin"><h3>교육 사진 관리</h3><p class="sub">등록한 글은 먼저 <b>이 브라우저에만</b> 저장됩니다. 방문자에게 공개하려면 '공개용 파일 내려받기'로 받은 gallery-data.js를 홈페이지 HTML과 같은 폴더에 올려 주세요.</p><div class="adminActions"><button class="btn mini" onclick="SahaGallery.form()">+ 게시글 등록</button><button class="btn light mini" onclick="SahaGallery.exportData()">공개용 파일 내려받기</button></div>${sorted().map(p=>`<div class="sg-row"><img src="${esc(p.cover)}" alt=""><div><b>${esc(p.title)}</b><div class="sub">${esc(p.date)} · 사진 ${p.photos.length}장</div></div><button class="btn light mini" onclick="SahaGallery.form(${Number(p.id)})">수정</button><button class="btn light mini" onclick="SahaGallery.remove(${Number(p.id)})">삭제</button></div>`).join('')||'<div class="empty">게시글이 없습니다.</div>'}</div>`;
+  $('adminContent').innerHTML=`<div id="sgAdmin"><h3>성장 일기 관리</h3><p class="sub">등록한 글은 먼저 <b>이 브라우저에만</b> 저장됩니다. 방문자에게 공개하려면 '공개용 파일 내려받기'로 받은 gallery-data.js를 홈페이지 HTML과 같은 폴더에 올려 주세요.</p><div class="adminActions"><button class="btn mini" onclick="SahaGallery.form()">+ 게시글 등록</button><button class="btn light mini" onclick="SahaGallery.exportData()">공개용 파일 내려받기</button></div>${sorted().map(p=>`<div class="sg-row"><img src="${esc(p.cover)}" alt=""><div><b>${esc(p.title)}</b><div class="sub">${esc(p.date)} · 사진 ${p.photos.length}장</div></div><button class="btn light mini" onclick="SahaGallery.form(${Number(p.id)})">수정</button><button class="btn light mini" onclick="SahaGallery.remove(${Number(p.id)})">삭제</button></div>`).join('')||'<div class="empty">게시글이 없습니다.</div>'}</div>`;
 }
 function form(id){
   const p=posts.find(x=>x.id===id)||{title:'',date:new Date().toLocaleDateString('sv-SE'),period:'',target:'',content:'',body:'',cover:'',photos:[]};
   draft={id:id||Date.now(),cover:p.cover,photos:p.photos.slice(),busy:0};
   const field=(label,name,extra='')=>`<div class="field"><label>${label}</label><input name="${name}" value="${esc(p[name])}" ${extra}></div>`;
   const area=(label,name,hint)=>`<div class="field"><label>${label}</label><textarea name="${name}" rows="4" placeholder="${hint}">${esc(p[name])}</textarea></div>`;
-  showModal(id?'교육 사진 게시글 수정':'교육 사진 게시글 등록',`<form onsubmit="SahaGallery.submit(event)">
+  showModal(id?'성장 일기 수정':'성장 일기 등록',`<form onsubmit="SahaGallery.submit(event)">
   ${field('제목 *','title','required placeholder="예: 발 끝에서 시작하는 발레 기초반"')}${field('교육(시작)일 *','date','type="date" required')}
   ${field('교육 일시','period','placeholder="예: 10.13(화)~10.16(금) 14:00~16:00"')}${field('교육 대상','target','placeholder="예: 부산시 미취업 청년 누구나"')}
   ${area('교육 내용','content','한 줄에 하나씩 입력')}${area('소개 · 후기 글','body','교육 현장 분위기, 참여 소감 등')}
@@ -705,6 +729,306 @@ const baseAdmin=window.renderAdmin;
 window.renderAdmin=tab=>tab==='gallery'?admin():baseAdmin(tab);
 home();
 read().then(saved=>{if(Array.isArray(saved)){posts=saved;refresh()}}).catch(()=>{});
+})();
+</script>
+<style id="saha-v16">
+/* 하위 메뉴 */
+#publicSite .navItem{position:relative}
+#publicSite .navItem>a{display:block;white-space:nowrap}
+#publicSite .navItem.has>a::after{content:'';display:inline-block;width:6px;height:6px;margin-left:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg);opacity:.55}
+#publicSite .subMenu{position:absolute;top:100%;left:50%;min-width:230px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--orange);box-shadow:0 18px 36px #0c1f3d24;padding:10px 0;opacity:0;visibility:hidden;transform:translate(-50%,8px);transition:.2s;z-index:30}
+#publicSite .navItem:hover>.subMenu,#publicSite .navItem:focus-within>.subMenu{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#publicSite .navItem.closed>.subMenu{opacity:0;visibility:hidden}
+#publicSite .siteNav .subMenu a{display:block;font-size:15px;font-weight:600;padding:9px 20px;border:0;text-align:left;white-space:nowrap}
+#publicSite .siteNav .subMenu a:hover,#publicSite .siteNav .subMenu a:focus-visible{background:var(--soft);color:#b85a05}
+#publicSite .siteNav .subMenu a.child{font-size:14px;font-weight:500;color:var(--muted);padding:6px 20px 6px 36px}
+@media(max-width:1100px){
+ #publicSite .siteNav.open{display:block;max-height:calc(100vh - 130px);overflow-y:auto}
+ #publicSite .navItem{border-bottom:1px solid var(--line)}
+ #publicSite .siteNav .navItem>a{text-align:left}
+ #publicSite .navItem.has>a::after{display:none}
+ #publicSite .subMenu,#publicSite .navItem:hover>.subMenu,#publicSite .navItem:focus-within>.subMenu,#publicSite .navItem.closed>.subMenu{position:static;opacity:1;visibility:visible;transform:none;border:0;box-shadow:none;padding:0 0 8px;min-width:0}
+}
+/* 공간 소개 */
+#publicSite .spaceIntro{margin-bottom:28px}
+.spacePhotos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.spacePhotos figure{margin:0;aspect-ratio:4/3;border:1px dashed #b9c3d3;border-radius:6px;background:var(--soft);display:grid;place-items:center;color:var(--muted);font-size:14px}
+@media(max-width:700px){.spacePhotos{grid-template-columns:1fr}}
+[data-anchor],#publicSite .mapCard{scroll-margin-top:110px}
+/* 스크롤 등장 효과 */
+.flyWait{opacity:0!important}
+</style>
+<script>
+(() => {
+/* 네이버폼 주소: 교육이 바뀌면 이 두 줄만 고치세요 */
+let APPLY_URL=window.sahaApplyUrl();           // 교육 신청 링크: 관리자 페이지 '신청 링크 설정'에서 변경
+const SURVEY_URL='https://naver.me/xpjkSx97';  // 수요조사
+const openForm=url=>window.open(url,'_blank','noopener');
+window.openSurvey=()=>openForm(SURVEY_URL);
+window.application=()=>openForm(APPLY_URL);
+const apply=document.querySelector('#publicSite .navApply');
+if(apply){apply.href=APPLY_URL;apply.target='_blank';apply.rel='noopener';apply.removeAttribute('onclick');apply.textContent='교육 신청 ↗'}
+const tile=document.querySelector('.quickTile');
+if(tile){tile.onclick=null;tile.removeAttribute('onclick');tile.addEventListener('click',()=>openForm(APPLY_URL));tile.querySelector('b').textContent='교육 신청';tile.querySelector('small').textContent='신청서 작성하기'}
+
+window.sahaSetApply=url=>{APPLY_URL=url;if(apply)apply.href=url};
+
+/* 하위 메뉴 */
+const MENU=[
+ {t:'사업 소개',p:'aboutPage'},
+ {t:'프로그램',p:'programPage',sub:[['교육 프로그램','programPage'],['교육 일정','schedulePage'],['성장 일기','galleryPage']]},
+ {t:'청년 정책',p:'policyPage'},
+ {t:'청년 카페',p:'cafePage',sub:[['사하청년공간 청신호','cafePage'],['사하구 청년창업지원센터','cafeStartupPage'],['사하여성인력개발센터','cafeWomanPage']]},
+ {t:'공지 사항',p:'noticePage'}
+];
+const link=([t,p,anchor,child])=>`<a href="#" data-go="${p}" data-to="${anchor||''}"${child?' class="child"':''}>${t}</a>`;
+const nav=document.getElementById('siteNav');
+nav.innerHTML=MENU.map(m=>`<div class="navItem${m.sub?' has':''}"><a href="#" data-page="${m.p}" data-go="${m.p}">${m.t}</a>${m.sub?`<div class="subMenu">${m.sub.map(link).join('')}</div>`:''}</div>`).join('');
+const parentOf={schedulePage:'programPage',galleryPage:'programPage',cafeStartupPage:'cafePage',cafeWomanPage:'cafePage'};
+const baseSitePage=window.sitePage,baseHome=window.siteHome;
+let jump;
+window.sitePage=id=>{clearTimeout(jump);baseSitePage(id);nav.querySelectorAll('a[data-page]').forEach(a=>a.classList.toggle('active',a.dataset.page===(parentOf[id]||id)));replay(id)};
+window.siteHome=()=>{clearTimeout(jump);baseHome();replay('homeView')};
+nav.addEventListener('click',e=>{
+  const a=e.target.closest('a[data-go]');if(!a)return;e.preventDefault();
+  sitePage(a.dataset.go);nav.classList.remove('open');
+  const item=a.closest('.navItem');a.blur();item.classList.add('closed');
+  if(a.dataset.to)jump=setTimeout(()=>{let el=document.getElementById(a.dataset.to),y=-110;for(;el;el=el.offsetParent)y+=el.offsetTop;window.scrollTo({top:y,behavior:'smooth'})},450);
+});
+
+/* 클릭 뒤 닫았던 하위 메뉴는 상위 메뉴에 다시 올리거나 키보드로 들어오면 열림 */
+nav.querySelectorAll('.navItem').forEach(item=>{const open=()=>item.classList.remove('closed');item.firstElementChild.addEventListener('mouseenter',open);item.addEventListener('mouseleave',open);item.addEventListener('focusin',open)});
+
+/* 스크롤하면 날아와서 나타나기 */
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SEL='.quickTile,.sectionHead,.card,.sg-card,.sg-view,.noticeRows,.miniCalendar,.panel,.trackCard,.mapCard,.spaceTabs,.programRail,.institutionCard,.pageHero h1,.pageHero p,.pageIntro,.empty,.siteFooter .wrap';
+const io=!calm&&'IntersectionObserver' in window?new IntersectionObserver(entries=>{
+  let n=0;
+  for(const en of entries){
+    if(!en.isIntersecting)continue;
+    const el=en.target;io.unobserve(el);el.classList.remove('flyWait');
+    const side=el.matches('.sectionHead,.pageHero h1,.pageHero p,.noticeRows')?'-70px,0':el.matches('.miniCalendar')?'70px,0':'0,60px';
+    el.animate([{opacity:0,translate:side.replace(',',' ')},{opacity:1,translate:'0 0'}],{duration:850,delay:Math.min(n++,5)*110,easing:'cubic-bezier(.2,.75,.2,1)',fill:'backwards'});
+  }
+},{threshold:.08}):null;
+function watch(el){
+  if(!io||el.dataset.fly||el.parentElement.closest('[data-fly]')||el.closest('.dialog,#modal,#adminArea,#homePrograms'))return;
+  el.dataset.fly='1';el.classList.add('flyWait');io.observe(el);
+}
+function scan(){document.querySelectorAll(SEL.split(',').map(s=>'#publicSite '+s).concat('.siteFooter .wrap').join(',')).forEach(watch)}
+function replay(id){
+  if(!io)return;
+  document.getElementById(id)?.querySelectorAll('[data-fly]').forEach(el=>{el.classList.add('flyWait');io.unobserve(el);io.observe(el)});
+  scan();
+}
+if(io){scan();new MutationObserver(scan).observe(document.getElementById('publicSite'),{childList:true,subtree:true})}
+})();
+</script>
+<style id="saha-v17">
+/* 메인 프로그램 좌우 넘김 */
+.programRail{position:relative}
+#publicSite #homePrograms{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:4px 0 14px}
+#homePrograms::-webkit-scrollbar{display:none}
+#publicSite #homePrograms>.card{flex:0 0 calc((100% - 40px)/3);scroll-snap-align:start;margin:0}
+.railBtns{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:8px;color:var(--muted);font-size:14px}
+.railBtns button{width:46px;height:46px;border:1px solid #c7cfdb;border-radius:50%;background:#fff;color:var(--navy);font-size:22px;cursor:pointer}
+.railBtns button:disabled{opacity:.3;cursor:default}
+@media(max-width:900px){#publicSite #homePrograms>.card{flex-basis:calc((100% - 20px)/2)}}
+@media(max-width:600px){#publicSite #homePrograms>.card{flex-basis:85%}}
+/* 트랙 색 */
+#publicSite .card.t1 .posterPlaceholder{background:#0c1f3d}#publicSite .card.t2 .posterPlaceholder{background:#1b4b91}#publicSite .card.t3 .posterPlaceholder{background:#9a4a0b}
+#publicSite .card .posterPlaceholder strong{font-size:24px}
+#publicSite .courseCard{display:flex;flex-direction:column}#publicSite .courseCard .posterPlaceholder{flex:1 0 auto}#publicSite .courseCard .courseBody{padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--muted);margin-top:auto}
+/* 공간별 화면 */
+.spaceTabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.spaceTabs button{border:1px solid var(--line);background:#fff;border-radius:4px;padding:12px 18px;font:600 15px/1.3 inherit;font-family:inherit;color:var(--ink);cursor:pointer}
+.spaceTabs button[aria-current]{background:var(--navy);border-color:var(--navy);color:#fff}
+#publicSite .spaceMap iframe{width:100%;height:380px;border:0;display:block}
+#publicSite .spaceTitle{margin:34px 0 14px;font-size:28px;color:var(--navy)}
+</style>
+<script>
+(() => {
+const rail=document.getElementById('homePrograms');if(!rail)return;
+const wrap=document.createElement('div');wrap.className='programRail';rail.before(wrap);wrap.append(rail);
+wrap.insertAdjacentHTML('beforeend','<div class="railBtns"><button type="button" aria-label="이전 프로그램">‹</button><span>옆으로 넘겨보세요</span><button type="button" aria-label="다음 프로그램">›</button></div>');
+const [prev,next]=wrap.querySelectorAll('.railBtns button');
+const step=d=>rail.scrollBy({left:d*(rail.clientWidth+20),behavior:'smooth'});
+prev.onclick=()=>step(-1);next.onclick=()=>step(1);
+const state=()=>{wrap.querySelector('.railBtns').style.display=rail.scrollWidth>rail.clientWidth+5?'':'none';prev.disabled=rail.scrollLeft<5;next.disabled=rail.scrollLeft+rail.clientWidth>rail.scrollWidth-5};
+rail.addEventListener('scroll',state,{passive:true});addEventListener('resize',state);
+new ResizeObserver(state).observe(rail);new MutationObserver(state).observe(rail,{childList:true});state();
+})();
+</script>
+<script id="saha-v18-admin">
+(() => {
+const pub=window.SAHA_SITE;
+/* 신청자·수요조사 관리 삭제, 신청 링크 설정 추가 */
+const stamp=()=>localStorage.setItem('saha_edit_time',Date.now());
+const el=()=>document.getElementById('adminContent');
+const guide=`<p class="notice" style="margin-top:20px">여기서 바꾼 내용은 <b>이 브라우저에만</b> 저장됩니다. 방문자에게 반영하려면 <b>site-data.js</b>를 내려받아 홈페이지의 index.html과 같은 폴더에 올려 주세요.<br><button type="button" class="btn mini" style="margin-top:10px" onclick="sahaExport()">site-data.js 내려받기</button></p>`;
+function linkForm(){return `<form onsubmit="sahaSaveLink(event)"><div class="field"><label for="sahaLink">교육 프로그램 신청 링크 (네이버폼 주소)</label><input id="sahaLink" name="url" type="url" required value="${esc(window.sahaApplyUrl())}" placeholder="https://naver.me/..."></div><button class="btn mini" type="submit">링크 저장</button> <a class="btn light mini" href="${esc(window.sahaApplyUrl())}" target="_blank" rel="noopener">현재 링크 열어보기</a></form>`}
+window.sahaSaveLink=e=>{e.preventDefault();const url=e.target.elements.url.value.trim();
+  if(!/^https?:\/\/\S+$/i.test(url)){toast('https:// 로 시작하는 주소를 입력해 주세요.');return}
+  localStorage.setItem('saha_apply_url',url);stamp();window.sahaSetApply(url);window.renderAdmin('link');toast('신청 링크를 저장했습니다.')};
+window.sahaExport=()=>{
+  const data={updated:Date.now(),applyUrl:window.sahaApplyUrl(),programs,notices};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['window.SAHA_SITE='+JSON.stringify(data).replace(/</g,'\\u003c')+';'],{type:'text/javascript'}));a.download='site-data.js';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+const base=window.renderAdmin;
+window.renderAdmin=tab=>{
+  if(tab==='link'){el().innerHTML='<h3>신청 링크 설정</h3><p class="sub">상단의 교육 신청 버튼, 첫 화면 바로가기, 프로그램 상세의 신청하기 버튼이 모두 이 주소로 연결됩니다.</p>'+linkForm()+guide;return}
+  if(tab==='overview'){el().innerHTML=`<h3>운영 현황</h3><div class="stats"><div class="stat"><small>등록 프로그램</small><b>${programs.length}</b></div><div class="stat"><small>모집 중</small><b>${programs.filter(p=>stateOf(p)==='모집 중').length}</b></div><div class="stat"><small>공지사항</small><b>${notices.length}</b></div></div>`+linkForm()+guide;return}
+  base(tab);
+  if(['programs','posters','notices'].includes(tab))el().insertAdjacentHTML('beforeend',guide);
+};
+})();
+</script>
+<style>#publicSite .stateGroup{margin-bottom:44px}#publicSite .stateTitle{font-size:24px;color:var(--navy);border-bottom:2px solid var(--navy);padding-bottom:10px;margin:0 0 18px}</style>
+<style id="aboutType">
+#publicSite #aboutPage .pageIntro{font-size:21px;line-height:1.75}
+#publicSite #aboutPage .sub{font-size:19px;line-height:1.8}
+#publicSite #aboutPage .two b{font-size:21px}
+#publicSite #aboutPage .panel h3{font-size:24px}
+#publicSite #aboutPage .infoStep b{font-size:20px;line-height:1.5}
+#publicSite #aboutPage .infoStep span{font-size:17px}
+#publicSite #aboutPage .trackNo{font-size:17px}
+#publicSite #aboutPage .trackCard h3{font-size:23px}
+#publicSite #aboutPage .trackHours{font-size:17px}
+#publicSite #aboutPage .trackCard ul,#publicSite #aboutPage .trackCard li{font-size:18px;line-height:1.75}
+#publicSite #policyPage .policyCard p,#publicSite #policyPage .policyCard li{font-size:17px;line-height:1.75}
+#publicSite #policyPage .pageIntro{font-size:18px}
+@media(max-width:600px){
+#publicSite #aboutPage .pageIntro{font-size:18px}
+#publicSite #aboutPage .sub{font-size:17px}
+#publicSite #aboutPage .two b{font-size:19px}
+#publicSite #aboutPage .trackCard ul,#publicSite #aboutPage .trackCard li{font-size:17px}
+}
+</style>
+<style id="typeScale">
+:root{--t-title:42px;--t-section:32px;--t-sub:24px;--t-body:18px;--t-aux:15px}
+@media(max-width:600px){:root{--t-title:32px;--t-section:26px;--t-sub:21px;--t-body:17px;--t-aux:14px}}
+html body #publicSite .pageHero h1{font-size:var(--t-title)!important}
+html body #publicSite .sectionHead h2,html body #publicSite .pageContent .panel>h2,html body #publicSite .pageContent>div>h2,html body #publicSite h2.spaceTitle,html body #publicSite h2.stateTitle,html body #publicSite .sg-view h2,html body #modalBody h2{font-size:var(--t-section)!important;line-height:1.35}
+html body #publicSite .cardBody h3,html body #publicSite .pageContent .panel>h3,html body #publicSite .pageContent .two b,html body #publicSite .infoStep b,html body #publicSite .trackCard h3,html body #publicSite .policyToggle b,html body #publicSite .sg-card b,html body #publicSite .sg-view h3,html body #publicSite .calTop h3,html body #publicSite .mapInfo h4,html body #publicSite .quickTile b,html body #modal #modalTitle{font-size:var(--t-sub)!important;line-height:1.4}
+html body #publicSite .slideCopy p,html body #publicSite .pageHero p,html body #publicSite .pageContent .pageIntro,html body #publicSite .pageContent p.sub,html body #publicSite .sectionHead p.sub,html body #publicSite .infoStep span,html body #publicSite .trackCard li,html body #publicSite .trackHours,html body #publicSite .pageContent .panel>b,html body #publicSite .noticeRow b,html body #publicSite .detailRow b,html body #publicSite .policyDetail p,html body #publicSite .policyDetail li,html body #publicSite .mapInfo p,html body #publicSite .spaceTabs button,html body #publicSite .sg-info dt,html body #publicSite .sg-info dd,html body #publicSite .sg-text,html body #modalBody p,html body #modalBody div.notice{font-size:var(--t-body)!important;line-height:1.7}
+html body #publicSite .topline span,html body #publicSite .topline b,html body #publicSite .meta,html body #publicSite .cardFoot span,html body #publicSite .cardFoot button,html body #publicSite a.more,html body #publicSite .detailRow button,html body #publicSite .detailRow small,html body #publicSite .noticeRow small,html body #publicSite .sg-card small,html body #publicSite .sg-view .date,html body #publicSite .sg-bar b,html body #publicSite .quickTile small,html body #publicSite .calHint,html body #publicSite .calCell,html body #publicSite .trackNo,html body #publicSite .policyToggle small,html body #publicSite .posterPlaceholder small,html body #publicSite .spacePhotos figure,html body #publicSite .pageContent p.notice,html body #publicSite .empty,html body #publicSite .footOrg b,html body #publicSite .footOrg span,html body #publicSite .footNotice,html body #modalBody div.meta{font-size:var(--t-aux)!important}
+html body #publicSite .filters .chip,html body #publicSite .slideCopy .actions .btn,html body #publicSite .policyDetail a.btn,html body #publicSite .sg-view .btn,html body #modalBody button.btn{font-size:var(--t-aux)!important}
+@media(max-width:600px){html body #publicSite .posterPlaceholder small{font-size:12px!important}}
+html body #publicSite .footNotice button.adminEntry{font-size:13px!important}
+</style>
+<style id="procNotice">
+#publicSite #aboutPage .procPanel{padding:44px 36px 48px}
+html body #publicSite #aboutPage .procPanel>h3{text-align:center;font-size:var(--t-section)!important;margin:0 0 36px}
+#publicSite #aboutPage .procPanel .infoSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:52px;margin:0 auto;max-width:1040px}
+#publicSite #aboutPage .procPanel .infoStep{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:32px 22px 30px;background:#f5f8fc;border:1px solid #e3eaf3;border-top:4px solid #0d1f40;border-radius:8px;word-break:keep-all}
+#publicSite #aboutPage .procPanel .infoStep svg{width:104px;height:104px;margin-bottom:18px}
+#publicSite #aboutPage .procPanel .infoStep em{font-style:normal;font-weight:800;font-size:var(--t-aux);color:#c25e00;margin-bottom:6px}
+#publicSite #aboutPage .procPanel .infoStep b{color:#0d1f40;margin-bottom:12px}
+#publicSite #aboutPage .procPanel .infoStep span{color:#4c6072}
+#publicSite #aboutPage .procPanel .infoStep:not(:last-child)::after{content:"";position:absolute;top:50%;right:-34px;width:14px;height:14px;border-top:3px solid #f28c28;border-right:3px solid #f28c28;transform:translateY(-50%) rotate(45deg)}
+@media(max-width:860px){
+#publicSite #aboutPage .procPanel{padding:32px 18px}
+#publicSite #aboutPage .procPanel .infoSteps{grid-template-columns:minmax(0,1fr);gap:46px;max-width:460px}
+#publicSite #aboutPage .procPanel .infoStep:not(:last-child)::after{top:auto;bottom:-31px;right:auto;left:50%;transform:translateX(-50%) rotate(135deg)}
+}
+.nfList{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.nfList li{display:flex;align-items:center;gap:10px;border:1px solid #dfe6ee;border-radius:8px;padding:8px 10px;font-size:14px}
+.nfList img{width:52px;height:52px;object-fit:cover;border-radius:4px}
+.nfList .nfName{flex:1;min-width:0;overflow-wrap:anywhere}
+.nfHint{font-size:13px;color:#5c6f80;margin:4px 0 0;line-height:1.6}
+.field textarea.nfBody{min-height:220px;line-height:1.7}
+.noticeBody{margin-top:18px;border-top:1px solid #dfe6ee;padding-top:18px;overflow-wrap:anywhere}
+html body #modalBody .noticeBody p{white-space:pre-wrap;margin:0 0 12px}
+.noticeBody img{display:block;max-width:100%;height:auto;margin:12px auto;border-radius:6px}
+.noticeDocs{list-style:none;padding:14px 0 0;margin:18px 0 0;border-top:1px solid #dfe6ee;display:grid;gap:8px}
+.noticeDocs a{display:block;border:1px solid #dfe6ee;border-radius:6px;padding:11px 14px;color:#0d1f40;font-weight:700;font-size:15px;overflow-wrap:anywhere}
+</style>
+<script id="saha-notice-files">
+(() => {
+const IMG_NAME=/\.(jpe?g|png|gif|webp|bmp)$/i, MAX_FILE=5*1024*1024, MAX_COUNT=10;
+const cache=new Map();
+/* 예전 목록 영역(#noticeList)이 없으면 건너뜀 */
+const baseList=window.renderNotices;
+window.renderNotices=()=>{if(document.getElementById('noticeList'))baseList()};
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('saha_gallery',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+async function put(id,data){const d=await idb();return new Promise((ok,no)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(data,'nf_'+id);t.oncomplete=()=>ok();t.onerror=t.onabort=()=>no(t.error)})}
+async function del(id){const d=await idb();d.transaction('kv','readwrite').objectStore('kv').delete('nf_'+id)}
+async function get(f){if(f.data)return f.data;if(cache.has(f.id))return cache.get(f.id);
+  try{const d=await idb();const v=await new Promise((ok,no)=>{const r=d.transaction('kv').objectStore('kv').get('nf_'+f.id);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});if(v)cache.set(f.id,v);return v||''}catch(e){return ''}}
+/* 첨부 내용은 IndexedDB, 목록 정보만 localStorage */
+const baseSave=window.save;
+window.save=()=>{const keep=notices;notices=keep.map(n=>n.files?{...n,files:n.files.map(({data,...f})=>f)}:n);try{baseSave()}finally{notices=keep}};
+notices.forEach(n=>(n.files||[]).forEach(f=>{if(f.data){cache.set(f.id,f.data);put(f.id,f.data).catch(()=>{})}}));
+
+const read=file=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(r.error);r.readAsDataURL(file)});
+async function toData(file){
+  const url=await read(file);
+  if(!/^image\/(jpeg|png|webp|bmp)$/.test(file.type))return {data:url,image:file.type==='image/gif'};
+  const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+  const k=Math.min(1,1400/img.width,2400/img.height),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+  return {data:c.toDataURL('image/jpeg',.85),image:true};
+}
+
+let draft=[],editing=-1,busy=false;
+const listEl=()=>document.getElementById('nfList');
+function drawDraft(){const el=listEl();if(!el)return;
+  el.innerHTML=draft.map((f,i)=>`<li>${f.image?'<img alt="" data-i="'+i+'">':'<span aria-hidden="true">📎</span>'}<span class="nfName">${esc(f.name)}</span>${f.image?`<button type="button" class="btn light mini" onclick="sahaInsert(${i})">본문에 넣기</button>`:''}<button type="button" class="btn light mini" onclick="sahaRemoveFile(${i})">빼기</button></li>`).join('');
+  el.querySelectorAll('img[data-i]').forEach(async im=>{im.src=await get(draft[im.dataset.i])})}
+window.sahaAddFiles=async input=>{busy=true;
+  for(const file of [...input.files]){
+    if(draft.length>=MAX_COUNT){toast('첨부파일은 '+MAX_COUNT+'개까지 넣을 수 있습니다.');break}
+    const isImg=file.type.startsWith('image/');
+    if(!isImg&&file.size>MAX_FILE){toast(file.name+': 5MB 이하 파일만 첨부할 수 있습니다.');continue}
+    try{const r=await toData(file);
+      if(r.data.length>MAX_FILE*1.4){toast(file.name+': 파일이 너무 큽니다.');continue}
+      let name=file.name.replace(/[\[\]]/g,''),n=2;while(draft.some(f=>f.name===name))name=file.name.replace(/[\[\]]/g,'').replace(/(\.[^.]*)?$/,' ('+(n++)+')$1');
+      draft.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name,image:r.image,data:r.data});
+    }catch(e){toast(file.name+': 파일을 읽지 못했습니다.')}
+  }
+  input.value='';busy=false;drawDraft()};
+window.sahaInsert=i=>{const t=document.querySelector('#modalBody textarea[name=body]');if(!t)return;
+  const at=t.selectionStart,tag='[사진:'+draft[i].name+']';
+  t.value=t.value.slice(0,at)+(at&&t.value[at-1]!=='\n'?'\n':'')+tag+'\n'+t.value.slice(t.selectionEnd);t.focus()};
+window.sahaRemoveFile=i=>{const [f]=draft.splice(i,1);const t=document.querySelector('#modalBody textarea[name=body]');if(t)t.value=t.value.split('[사진:'+f.name+']').join('');drawDraft()};
+
+window.noticeForm=(index=-1)=>{editing=index;busy=false;const n=notices[index]||{title:'',date:new Date().toLocaleDateString('sv-SE'),body:'',files:[]};
+  draft=(n.files||[]).map(f=>({...f}));
+  showModal(index<0?'공지사항 등록':'공지사항 수정',`<form onsubmit="saveNotice(event)"><div class="field"><label for="nfTitle">제목 *</label><input id="nfTitle" name="title" required value="${esc(n.title)}"></div><div class="field"><label for="nfDate">게시일</label><input id="nfDate" name="date" type="date" value="${esc(n.date)}"></div><div class="field"><label for="nfText">내용</label><textarea id="nfText" class="nfBody" name="body" placeholder="공지 내용을 입력해 주세요.">${esc(n.body||'')}</textarea></div><div class="field"><label for="nfFile">첨부파일 (이미지, PDF, 한글 문서 등)</label><input id="nfFile" type="file" multiple onchange="sahaAddFiles(this)"><p class="nfHint">이미지는 내용 아래에 보입니다. 글 중간에 넣으려면 넣을 위치를 누른 뒤 “본문에 넣기”를 눌러 주세요. 문서 파일은 1개당 5MB까지입니다.</p><ul id="nfList" class="nfList"></ul></div><button class="btn">${index<0?'등록':'수정 저장'}</button></form>`);
+  drawDraft()};
+window.saveNotice=async e=>{e.preventDefault();if(busy){toast('파일을 읽는 중입니다. 잠시 후 다시 눌러 주세요.');return}
+  const f=new FormData(e.target),old=notices[editing],at=editing;
+  try{for(const x of draft)if(x.data){await put(x.id,x.data);cache.set(x.id,x.data)}}catch(err){toast('첨부파일을 저장하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.');return}
+  const item={title:f.get('title'),date:f.get('date'),body:f.get('body').replace(/\r\n/g,'\n'),files:draft.map(({data,...x})=>x)};
+  const before=notices.slice();
+  if(at>=0)notices[at]=item;else notices.unshift(item);
+  try{window.save()}catch(err){notices=before;toast('저장 공간이 부족해 공지를 저장하지 못했습니다.');return}
+  if(old)(old.files||[]).filter(o=>!draft.some(x=>x.id===o.id)).forEach(o=>del(o.id));
+  closeModal();renderNotices();window.drawNotices('homeNotices',3);window.drawNotices('allNotices');renderAdmin('notices');toast('공지사항을 저장했습니다.')};
+window.deleteNotice=i=>{if(!confirm('공지사항을 삭제할까요?'))return;const [n]=notices.splice(i,1);window.save();((n&&n.files)||[]).forEach(f=>del(f.id));renderNotices();window.drawNotices('homeNotices',3);window.drawNotices('allNotices');renderAdmin('notices')};
+
+window.showNotice=async i=>{const n=notices[i];if(!n)return;
+  const files=await Promise.all((n.files||[]).map(async f=>({...f,src:await get(f)}))),used=new Set();
+  const safe=s=>/^data:/.test(s)?esc(s):'';
+  const pic=f=>`<img src="${safe(f.src)}" alt="${esc(f.name)}">`;
+  let html='';
+  String(n.body||'').split(/(\[사진:[^\]]+\])/).forEach(part=>{
+    const m=part.match(/^\[사진:([^\]]+)\]$/),f=m&&files.find(x=>x.image&&x.name===m[1]);
+    if(f){used.add(f.id);html+=pic(f)}else{const t=part.replace(/^\n+|\n+$/g,'');if(t.trim())html+=`<p>${esc(t)}</p>`}});
+  html+=files.filter(f=>f.image&&!used.has(f.id)&&f.src).map(pic).join('');
+  const docs=files.filter(f=>!f.image&&f.src);
+  showModal('공지 사항',`<h2>${esc(n.title)}</h2><p class="date">${esc(n.date)}</p><div class="noticeBody">${html||(docs.length?'':'<p>등록된 상세 내용이 없습니다.</p>')}</div>${docs.length?`<ul class="noticeDocs">${docs.map(f=>`<li><a href="${safe(f.src)}" download="${esc(f.name)}">📎 ${esc(f.name)} 내려받기</a></li>`).join('')}</ul>`:''}`)};
+
+const baseAdmin=window.renderAdmin;
+window.renderAdmin=tab=>{baseAdmin(tab);if(tab!=='notices')return;
+  document.querySelectorAll('#adminContent button[onclick^="deleteNotice("]').forEach(b=>{const i=+b.getAttribute('onclick').match(/\d+/)[0];
+    const c=(notices[i].files||[]).length;if(c)b.insertAdjacentHTML('beforebegin',`<span class="date">첨부 ${c}개</span> `);
+    b.insertAdjacentHTML('beforebegin',`<button class="btn light mini" onclick="noticeForm(${i})">수정</button> `)})};
+
+/* 내려받는 site-data.js에 첨부파일 포함 */
+window.sahaExport=async()=>{
+  const list=await Promise.all(notices.map(async n=>n.files?{...n,files:await Promise.all(n.files.map(async f=>({...f,data:await get(f)})))}:n));
+  const data={updated:Date.now(),applyUrl:window.sahaApplyUrl(),programs,notices:list};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['window.SAHA_SITE='+JSON.stringify(data).replace(/</g,'\\u003c')+';'],{type:'text/javascript'}));a.download='site-data.js';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 })();
 </script>
 </body></html>
